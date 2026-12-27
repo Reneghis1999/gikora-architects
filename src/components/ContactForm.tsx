@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
+import { ArrowSlide, buttonClass } from "@/components/site/ui";
 import { siteConfig } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const emptyForm = {
   name: "",
@@ -13,12 +15,24 @@ const emptyForm = {
   website: "", // champ piège anti-spam (invisible)
 };
 
-const fieldClass =
-  "w-full rounded-2xl border-0 bg-canvas px-5 py-4 text-[15px] text-ink outline-none ring-1 ring-inset ring-transparent transition placeholder:text-taupe/60 focus:bg-white focus:ring-brand/40";
+/* Champs soulignés d'un filet, qui s'affirme au focus.
+   Les couleurs suivent celle du texte : le formulaire fonctionne
+   aussi bien sur fond blanc que sur le brun de la marque. */
+export const fieldClass =
+  "w-full border-0 border-b border-current/40 bg-transparent px-0 py-3 text-[17px] text-current outline-none transition-[border-color,box-shadow] duration-300 placeholder:text-current/70 hover:border-current/60 focus:border-current focus:shadow-[0_1px_0_0_currentColor] focus-visible:outline-none";
 
-const labelClass = "mb-2.5 block text-[13px] text-taupe";
+export const labelClass = "block text-[14px] opacity-85";
 
-export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: string }) {
+export default function ContactForm({
+  idPrefix = "contact",
+  tone = "dark",
+}: {
+  idPrefix?: string;
+  /** Couleur du texte : `light` sur fond brun ou sombre. */
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
+
   const [form, setForm] = useState(emptyForm);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -64,7 +78,7 @@ export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: strin
   };
 
   return (
-    <form onSubmit={handleSubmit} className="relative grid gap-6">
+    <form onSubmit={handleSubmit} className="relative grid gap-9">
       {/* HONEYPOT — invisible pour les humains */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor={id("website")}>Ne pas remplir ce champ</label>
@@ -79,7 +93,7 @@ export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: strin
         />
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
         <div>
           <label htmlFor={id("name")} className={labelClass}>
             Nom complet *
@@ -129,7 +143,7 @@ export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: strin
           maxLength={150}
           value={form.subject}
           onChange={handleChange}
-          placeholder="Construction, rénovation, design d’intérieur…"
+          placeholder="Construction, rénovation, intérieur…"
           className={fieldClass}
         />
       </div>
@@ -154,19 +168,20 @@ export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: strin
       <button
         type="submit"
         disabled={loading}
-        className="group mt-2 inline-flex h-14 cursor-pointer items-center justify-between gap-3 rounded-full bg-deep pl-6 pr-2 text-[15px] text-white transition-colors duration-300 hover:bg-brand disabled:cursor-not-allowed disabled:opacity-60"
+        className={cn(
+          buttonClass(light ? "light" : "primary"),
+          "disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit"
+        )}
       >
         <span>{loading ? "Envoi en cours…" : "Envoyer le message"}</span>
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-sand text-ink transition-transform duration-300 group-hover:rotate-45">
-          <ArrowUpRight size={17} strokeWidth={1.6} />
-        </span>
+        <ArrowSlide />
       </button>
 
       {success && (
         <p
           role="status"
           aria-live="polite"
-          className="flex items-start gap-3 rounded-2xl bg-sand-soft px-4 py-3.5 text-[15px] text-ink"
+          className="flex items-start gap-3 bg-plaster px-5 py-4 text-[15px] text-ink"
         >
           <CheckCircle2 size={18} strokeWidth={1.6} className="mt-0.5 shrink-0 text-brand" />
           Votre message a bien été envoyé. Nous reviendrons vers vous prochainement.
@@ -174,7 +189,7 @@ export default function ContactForm({ idPrefix = "contact" }: { idPrefix?: strin
       )}
 
       {error && (
-        <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3.5 text-[15px] text-red-700">
+        <p role="alert" className="bg-red-50 px-5 py-4 text-[15px] text-red-800">
           {error}
         </p>
       )}

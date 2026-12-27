@@ -1,7 +1,6 @@
-import { Plus } from "lucide-react";
-
 import Reveal from "@/components/site/Reveal";
-import { ButtonLink, Container, SectionHeading } from "@/components/site/ui";
+import WordReveal from "@/components/site/WordReveal";
+import { Container, TextLink } from "@/components/site/ui";
 
 export const faqs = [
   {
@@ -28,22 +27,23 @@ export const faqs = [
 
 export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="space-y-4">
+    <div className="border-t border-line">
       {items.map((item, index) => (
         <details
           key={item.q}
-          className="group rounded-[1.5rem] bg-white px-6 py-6 sm:px-9 sm:py-7"
+          data-smooth
+          className="group border-b border-line"
           open={index === 0}
         >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-8 py-6 text-[clamp(1.1rem,1.45vw,1.45rem)] leading-snug tracking-[-0.015em] transition-colors duration-300 hover:text-brand sm:py-7 [&::-webkit-details-marker]:hidden">
             {item.q}
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-canvas text-ink transition-transform duration-300 group-open:rotate-45">
-              <Plus size={16} strokeWidth={1.6} />
+            {/* Le + devient un trait */}
+            <span aria-hidden="true" className="relative size-4 shrink-0">
+              <span className="absolute left-0 top-1/2 h-px w-full bg-current" />
+              <span className="absolute left-1/2 top-0 h-full w-px bg-current transition-transform duration-500 ease-line group-open:scale-y-0" />
             </span>
           </summary>
-          <p className="mt-5 max-w-2xl pr-10 text-[15px] leading-8 text-taupe">
-            {item.a}
-          </p>
+          <p className="max-w-2xl pb-8 pr-10 text-base leading-7 text-taupe">{item.a}</p>
         </details>
       ))}
     </div>
@@ -52,28 +52,27 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 export default function FAQ() {
   return (
-    <section className="pb-20 sm:pb-28">
+    <section className="pb-24 sm:pb-32 lg:pb-44">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <Reveal>
-            <SectionHeading
-              badge="FAQ"
-              title={
-                <>
-                  Gikora répond
-                  <span className="text-taupe"> à vos questions.</span>
-                </>
-              }
-              intro="Vous ne trouvez pas votre réponse ? Écrivez-nous, nous vous répondons rapidement."
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <WordReveal
+              as="h2"
+              text="Gikora répond à vos questions."
+              className="display display-lg text-balance"
             />
-            <div className="mt-8">
-              <ButtonLink href="/contact" variant="outline">
+            <Reveal delay={0.1} className="mt-7">
+              <p className="lede max-w-sm text-taupe">
+                Vous ne trouvez pas votre réponse ? Écrivez-nous, nous revenons
+                vers vous rapidement.
+              </p>
+              <TextLink href="/contact" className="mt-7">
                 Poser une question
-              </ButtonLink>
-            </div>
-          </Reveal>
+              </TextLink>
+            </Reveal>
+          </div>
 
-          <Reveal delay={0.08}>
+          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
             <FaqList items={faqs} />
           </Reveal>
         </div>

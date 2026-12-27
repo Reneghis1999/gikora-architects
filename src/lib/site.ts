@@ -21,7 +21,7 @@ function resolveSiteUrl() {
 
 export const siteConfig = {
   name: "Gikora Architects",
-  legalName: "GIKORA ARCHITECTS",
+  legalName: "GIKORA_Group Architectes SARL U",
   url: resolveSiteUrl(),
   locale: "fr_FR",
   title: "Gikora Architects | Cabinet d'architecture à Lomé, Togo",

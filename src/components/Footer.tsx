@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 
 import WordReveal from "@/components/site/WordReveal";
@@ -7,8 +6,8 @@ import { siteConfig, whatsappUrl } from "@/lib/site";
 
 const pages = [
   { label: "Projets", href: "/projects" },
-  { label: "Expertises", href: "/#services" },
-  { label: "À propos", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "Le cabinet", href: "/#about" },
   { label: "Équipe", href: "/team" },
   { label: "Espace Diaspora", href: "/diaspora" },
   { label: "Contact", href: "/contact" },
@@ -23,26 +22,25 @@ const contacts = [
 ];
 
 const linkClass =
-  "flex min-h-11 items-center text-white/75 transition-colors duration-150 hover:text-white";
+  "flex min-h-11 items-center text-white/70 transition-colors duration-300 hover:text-white";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 overflow-hidden rounded-t-[3rem] bg-deep text-white">
-      {/* pb-24 : la dernière ligne reste au-dessus du bouton « Retourner en haut » */}
-      <div className="@container mx-auto max-w-[1440px] px-6 pb-24 pt-16 md:px-10 md:pt-20">
-        <div className="flex flex-col justify-between gap-12 md:flex-row md:items-start">
+    <footer data-hide-whatsapp className="overflow-hidden bg-deep text-white">
+      <div className="mx-auto max-w-[1760px] px-[clamp(1.25rem,5vw,6rem)] pb-8 pt-16 md:pt-24">
+        <div className="flex flex-col justify-between gap-14 md:flex-row md:items-start">
           <div className="max-w-sm">
             <Link href="/" aria-label="Gikora Architects — Accueil" className="block w-fit">
               <LogoLockup tone="light" />
             </Link>
 
-            <p className="mt-6 text-base leading-relaxed text-white/75">
-              Cabinet d’architecture contemporain basé à Lomé, spécialisé dans
-              la conception d’espaces modernes, fonctionnels et intemporels.
+            <p className="mt-7 text-base leading-relaxed text-white/70">
+              Cabinet d’architecture et de construction basé à Lomé : des
+              espaces contemporains, fonctionnels et faits pour durer.
             </p>
           </div>
 
-          <ul className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-12 text-base">
+          <ul className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-14 text-base">
             {pages.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
@@ -67,16 +65,16 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Texte géant en bas du footer */}
-        <WordReveal
-          text="Gikora Architects"
-          className="mt-16 whitespace-nowrap text-[length:calc(100cqw/6.98)] leading-[0.9] tracking-[-0.04em]"
-        />
+        <div className="@container mt-16 md:mt-24">
+          <WordReveal
+            text="Gikora"
+            className="display -ml-[0.05em] whitespace-nowrap text-[length:29cqw] leading-[0.86]!"
+          />
+        </div>
 
-        {/* Copyright, adresse et signature ASAP DIGITAL */}
-        <div className="mt-10 flex flex-col justify-between gap-4 border-t border-white/20 pt-6 text-sm text-white/70 md:flex-row md:items-center">
+        <div className="mt-10 flex flex-col justify-between gap-x-10 gap-y-4 border-t border-white/15 pt-7 text-sm text-white/65 md:flex-row md:items-center">
           <p>
-            © {new Date().getFullYear()} Gikora Architects. Tous droits réservés.
+            © {new Date().getFullYear()} {siteConfig.legalName}
           </p>
 
           <address className="not-italic">
@@ -90,12 +88,17 @@ export default function Footer() {
               href="https://asap-digital-eta.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-white transition-colors duration-200 hover:text-white/60"
+              className="font-medium text-white transition-colors duration-300 hover:text-white/60"
               aria-label="Découvrir ASAP DIGITAL"
             >
               ASAP DIGITAL
             </a>
           </p>
+
+          {/* pr : reste à l'écart du bouton WhatsApp */}
+          <a href="#" className="w-fit text-white transition-colors hover:text-white/60 md:mr-16">
+            Haut de page ↑
+          </a>
         </div>
       </div>
     </footer>

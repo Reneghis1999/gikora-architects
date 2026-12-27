@@ -1,238 +1,121 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  Box,
-  ClipboardCheck,
-  DraftingCompass,
-  FileCheck2,
-  HardHat,
-  KeyRound,
-  MessagesSquare,
-  PencilLine,
-} from "lucide-react";
 
-import { Badge, ButtonLink, Container } from "@/components/site/ui";
-import { clamp, pinnedProgress, useScrub, type Scrub } from "@/components/site/useScrub";
-import { cn } from "@/lib/utils";
+import FloorPlan from "@/components/site/FloorPlan";
+import { Container, TextLink } from "@/components/site/ui";
+import {
+  clamp,
+  pinnedProgress,
+  STORY_QUERY,
+  useScrub,
+  type Scrub,
+} from "@/components/site/useScrub";
 
 const steps = [
-  { label: "Premier échange", icon: MessagesSquare },
-  { label: "Esquisse", icon: PencilLine },
-  { label: "Plans", icon: DraftingCompass },
-  { label: "Rendus 3D", icon: Box },
-  { label: "Permis de construire", icon: FileCheck2 },
-  { label: "Suivi de chantier", icon: HardHat },
-  { label: "Contrôle qualité", icon: ClipboardCheck },
-  { label: "Remise des clés", icon: KeyRound },
+  { label: "Premier échange", text: "Vos envies, votre terrain, votre budget." },
+  { label: "Esquisse", text: "Les usages prennent place, à main levée." },
+  { label: "Plans", text: "Murs, ouvertures, circulations : tout est précisé." },
+  { label: "Rendus 3D", text: "Vous voyez votre projet avant de construire." },
+  { label: "Permis de construire", text: "Nous constituons le dossier et suivons les démarches." },
+  { label: "Suivi de chantier", text: "Les murs montent, vous recevez des rapports réguliers." },
+  { label: "Contrôle qualité", text: "Chaque ouvrage est vérifié avant la livraison." },
+  { label: "Remise des clés", text: "La maison s’éclaire. Elle est à vous." },
 ];
 
-// Étapes réparties sur un cercle, depuis le haut et dans le sens des
-// aiguilles d'une montre. Arrondies : serveur et navigateur doivent
-// produire exactement les mêmes styles (sinon erreur d'hydratation).
-const nodes = steps.map((step, index) => {
-  const angle = (index / steps.length) * Math.PI * 2 - Math.PI / 2;
-  return {
-    ...step,
-    x: Number((50 + 40 * Math.cos(angle)).toFixed(3)),
-    y: Number((50 + 40 * Math.sin(angle)).toFixed(3)),
-  };
-});
-
-/** Même condition que les classes `pin:motion-safe:` de la section. */
-const PIN_QUERY =
-  "(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)";
-
-/** Décalage de départ (px) de chaque étape : elles arrivent de tous les côtés. */
-const FROM = [
-  [-700, -500],
-  [600, -600],
-  [900, 100],
-  [700, 500],
-  [-600, 600],
-  [-900, 50],
-  [400, -700],
-  [-400, 700],
-];
-
-const DURATION = 1.35; // durée de la chronologie, répartie sur 130svh de défilement
-const SMOOTHING = 0.3; // retard (s) de l'animation sur le défilement
-
-const phase = (time: number, start: number) => clamp((time - start) / 0.5);
-const easeOut = (t: number) => 1 - (1 - t) * (1 - t);
-const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
-const easeOutBack = (t: number) => 1 + 2.6 * Math.pow(t - 1, 3) + 1.6 * Math.pow(t - 1, 2);
+const SMOOTHING = 0.18; // retard (s) de l'animation sur le défilement
 
 /* =========================================================
-   ANIMATION AU DÉFILEMENT (façon Reinvent Labs)
-   La section est épinglée ; en défilant, les étapes arrivent
-   en tournant, le cœur « Votre projet » apparaît, les liens se
-   tracent puis des points circulent vers le centre.
+   PLAN DESSINÉ AU DÉFILEMENT
+   La section est épinglée : chaque étape trace sa couche du
+   plan, pendant que son texte s'ouvre dans la liste.
 ========================================================== */
 
-function orbit(section: HTMLElement): Scrub | null {
-  const texts = Array.from(section.querySelectorAll<HTMLElement>("[data-orbit-text] > *"));
-  const tiles = Array.from(section.querySelectorAll<HTMLElement>("[data-orbit-tool]"));
-  const lines = Array.from(section.querySelectorAll<SVGPathElement>("[data-orbit-line]"));
-  const core = section.querySelector<HTMLElement>("[data-orbit-core]");
-  const dots = section.querySelector<SVGGElement>("[data-orbit-dots]");
-  if (!core || !dots) return null;
+function drawing(section: HTMLElement): Scrub | null {
+  const groups = Array.from(section.querySelectorAll<SVGGElement>("[data-s]"));
+  const draft = section.querySelector<SVGGElement>("[data-draft]");
+  const items = Array.from(section.querySelectorAll<HTMLElement>("[data-step]"));
+  if (!draft || !items.length) return null;
+
+  const layer = (t: number, step: number) => clamp((t - (step - 1)) / 0.85);
 
   return {
-    target: () => pinnedProgress(section) * DURATION,
+    // La dernière étape reste affichée un instant avant de repartir
+    target: () => pinnedProgress(section) * (steps.length + 0.5),
 
     render(t) {
-      texts.forEach((el, index) => {
-        const p = easeOut(phase(t, 0.1 + 0.08 * index));
-        el.style.opacity = p < 1 ? String(p) : "";
-        el.style.transform = p < 1 ? `translateY(${50 * (1 - p)}px)` : "";
+      for (const group of groups) {
+        group.style.setProperty("--d", layer(t, Number(group.dataset.s)).toFixed(3));
+      }
+      draft.style.opacity = String(1 - clamp((t - 2.1) / 0.6));
+
+      const current = Math.min(steps.length - 1, Math.floor(t));
+      items.forEach((item, index) => {
+        item.style.setProperty("--d", layer(t, index + 1).toFixed(3));
+        if (index === current) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
       });
-
-      tiles.forEach((el, index) => {
-        const p = easeOutQuart(phase(t, 0.04 * index));
-        const rest = 1 - p;
-        const [x, y] = FROM[index];
-        el.style.opacity = p < 1 ? String(p) : "";
-        el.style.transform =
-          p < 1
-            ? `translate(${x * rest}px, ${y * rest}px) rotate(${(index % 2 ? 160 : -160) * rest}deg) scale(${0.3 + 0.7 * p})`
-            : "";
-      });
-
-      const c = phase(t, 0.15);
-      const scale = easeOutBack(c);
-      core.style.transform = c < 1 ? `scale(${scale}) rotate(${-90 * (1 - scale)}deg)` : "";
-
-      lines.forEach((el, index) => {
-        const p = phase(t, 0.45 + 0.03 * index);
-        el.style.strokeDashoffset = p < 1 ? String(100 * (1 - p)) : "";
-      });
-
-      const d = easeOut(phase(t, 0.85));
-      dots.style.opacity = d < 1 ? String(d) : "";
     },
 
     reset() {
-      for (const el of [...texts, ...tiles, core]) {
-        el.style.opacity = "";
-        el.style.transform = "";
-      }
-      for (const el of lines) el.style.strokeDashoffset = "";
-      dots.style.opacity = "";
+      for (const el of [...groups, ...items]) el.style.removeProperty("--d");
+      draft.style.opacity = "0";
+      for (const item of items) item.removeAttribute("aria-current");
     },
   };
 }
 
 export default function Process() {
   const sectionRef = useRef<HTMLElement>(null);
-  useScrub(sectionRef, PIN_QUERY, SMOOTHING, orbit);
+  useScrub(sectionRef, STORY_QUERY, SMOOTHING, drawing);
 
   return (
     <section
       ref={sectionRef}
-      className="overflow-x-clip pb-20 sm:pb-28 pin:motion-safe:h-[230svh] pin:motion-safe:pb-0"
+      id="methode"
+      className="grid-paper relative border-y border-line py-24 story:py-0 story:h-[430svh]"
     >
-      <div className="pin:motion-safe:sticky pin:motion-safe:top-0 pin:motion-safe:flex pin:motion-safe:h-svh pin:motion-safe:items-center pin:motion-safe:overflow-hidden">
-        <Container>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-            {/* TEXTE */}
+      <div className="story:sticky story:top-0 story:h-svh story:overflow-clip">
+        <Container className="story:h-full">
+          <div className="grid gap-x-10 gap-y-6 story:h-full max-lg:story:grid-rows-[auto_minmax(0,1fr)_auto] max-lg:story:pb-8 max-lg:story:pt-9 lg:grid-cols-12 lg:items-center">
+            <h2 className="display text-[clamp(1.85rem,3.5vw,4rem)] text-balance lg:col-span-5 lg:self-end lg:pb-3">
+              Du premier échange à la remise des clés.
+            </h2>
 
-            <div data-orbit-text className="max-w-[30rem]">
-              <Badge>Notre méthode</Badge>
-              <h2 className="mt-6 text-4xl leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl lg:text-[min(3.6rem,7.5svh)]">
-                Du premier échange
-                <span className="text-taupe"> à la remise des clés.</span>
-              </h2>
-              <p className="mt-6 text-base leading-7 text-taupe sm:text-lg sm:leading-8">
-                Une démarche claire et transparente, pensée pour vous accompagner
-                sereinement à chaque étape de votre projet.
-              </p>
-              <div className="mt-10">
-                <ButtonLink href="/contact">Planifier un échange</ButtonLink>
-              </div>
-            </div>
+            <FloorPlan className="mx-auto h-full w-full max-lg:min-h-0 max-lg:max-h-[56svh] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:h-[min(84svh,46vw)]" />
 
-            {/* ÉTAPES EN ORBITE AUTOUR DU PROJET */}
-
-            <div className="relative mx-auto aspect-square w-full max-w-[40rem] lg:max-w-[min(40rem,calc(100svh-11rem))]">
-              <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="40"
-                  fill="none"
-                  className="stroke-taupe/40"
-                  strokeWidth="0.3"
-                  strokeDasharray="1 1.4"
-                />
-                {nodes.map((node, index) => (
-                  <path
-                    key={node.label}
-                    id={`methode-lien-${index}`}
-                    data-orbit-line
-                    d={`M${node.x} ${node.y} L50 50`}
-                    pathLength={100}
-                    strokeDasharray="100"
-                    strokeDashoffset="0"
-                    className="stroke-brand/40"
-                    strokeWidth="0.35"
-                    fill="none"
-                  />
+            {/* Mobile : une étape à la fois. Ordinateur : la liste complète. */}
+            <div className="lg:col-span-4 lg:self-start">
+              <ol className="max-lg:story:relative max-lg:story:h-[6.75rem]">
+                {steps.map((step, index) => (
+                  <li
+                    key={step.label}
+                    data-step
+                    className="group relative border-t border-ink/15 max-lg:story:absolute max-lg:story:inset-x-0 max-lg:story:top-0 max-lg:story:opacity-0 max-lg:story:transition-opacity max-lg:story:duration-300 max-lg:story:aria-[current=step]:opacity-100"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -top-px h-px origin-left bg-brand [transform:scaleX(var(--d,1))]"
+                    />
+                    <div className="py-[clamp(0.4rem,1.05svh,0.75rem)] max-lg:story:pt-4">
+                      <p className="flex items-baseline justify-between gap-4 text-[clamp(1rem,2svh,1.2rem)] font-medium transition-colors duration-500 max-lg:text-[1.35rem] story:lg:text-ink/60 story:lg:group-aria-[current=step]:text-ink">
+                        {step.label}
+                        <span className="text-[13px] font-normal tabular-nums text-taupe lg:hidden">
+                          {index + 1} / {steps.length}
+                        </span>
+                      </p>
+                      <div className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-600 ease-settle story:lg:grid-rows-[0fr] story:lg:opacity-0 story:lg:group-aria-[current=step]:grid-rows-[1fr] story:lg:group-aria-[current=step]:opacity-100">
+                        <p className="overflow-hidden text-[15px] leading-6 text-taupe max-lg:story:pr-20">
+                          {step.text}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
                 ))}
-                <g data-orbit-dots className="motion-reduce:hidden">
-                  {nodes.map((node, index) => (
-                    <circle key={node.label} r="0.9" className={index % 2 ? "fill-taupe" : "fill-brand"}>
-                      <animateMotion
-                        dur={`${2.2 + (index % 3) * 0.5}s`}
-                        begin={`${0.3 * index}s`}
-                        repeatCount="indefinite"
-                      >
-                        <mpath href={`#methode-lien-${index}`} />
-                      </animateMotion>
-                    </circle>
-                  ))}
-                </g>
-              </svg>
-
-              <div
-                data-orbit-core
-                className="absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-deep text-center text-white shadow-[0_0_0_12px_rgb(90_62_43/0.12),0_0_0_26px_rgb(90_62_43/0.06)] sm:h-36 sm:w-36 sm:shadow-[0_0_0_14px_rgb(90_62_43/0.12),0_0_0_30px_rgb(90_62_43/0.06)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-brand/20 motion-safe:animate-ping [animation-duration:2.4s]"
-                />
-                <span className="relative text-base leading-tight sm:text-lg">Votre projet</span>
-              </div>
-
-              <ol className="absolute inset-0">
-                {nodes.map((node, index) => {
-                  const Icon = node.icon;
-
-                  return (
-                    <li
-                      key={node.label}
-                      data-orbit-tool
-                      className="absolute -translate-x-1/2 -translate-y-1/2"
-                      style={{ left: `${node.x}%`, top: `${node.y}%` }}
-                    >
-                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-[0_18px_40px_-18px_rgba(38,29,22,0.35)] sm:h-16 sm:w-16 md:h-20 md:w-20">
-                        <Icon className="h-6 w-6 text-brand sm:h-7 sm:w-7 md:h-8 md:w-8" strokeWidth={1.5} />
-                      </span>
-                      <span
-                        className={cn(
-                          "absolute whitespace-nowrap text-[12px] leading-none text-ink md:text-[13px]",
-                          node.y < 50 ? "bottom-full mb-2.5" : "top-full mt-2.5",
-                          node.x < 20 ? "left-0" : node.x > 80 ? "right-0" : "left-1/2 -translate-x-1/2"
-                        )}
-                      >
-                        <span className="text-taupe">{String(index + 1).padStart(2, "0")}</span>{" "}
-                        {node.label}
-                      </span>
-                    </li>
-                  );
-                })}
               </ol>
+              <TextLink href="/contact" className="mt-5 hidden lg:inline-flex">
+                Planifier un premier échange
+              </TextLink>
             </div>
           </div>
         </Container>

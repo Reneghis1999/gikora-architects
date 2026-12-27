@@ -1,5 +1,11 @@
 import { useEffect, type RefObject } from "react";
 
+/** Mêmes conditions que les variantes CSS `story:` et `rail:` (globals.css). */
+export const STORY_QUERY =
+  "(min-height: 520px) and (prefers-reduced-motion: no-preference)";
+export const RAIL_QUERY =
+  "(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)";
+
 export type Scrub = {
   /** Valeur visée pour la position de défilement actuelle. */
   target: () => number;
@@ -12,6 +18,9 @@ export type Scrub = {
 };
 
 export const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+export const easeInOut = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 
 /** Avancement (0 → 1) d'une section épinglée, de son haut en haut de l'écran à son bas en bas de l'écran. */
 export function pinnedProgress(section: HTMLElement) {

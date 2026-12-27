@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Globe2, MessagesSquare } from "lucide-react";
-import { FaInstagram, FaTiktok } from "react-icons/fa";
 
 import ContactForm from "@/components/ContactForm";
 import { ContactDetails } from "@/components/ContactSection";
 import Reveal from "@/components/site/Reveal";
-import { Badge, Container, PageHero, SectionHeading } from "@/components/site/ui";
+import WordReveal from "@/components/site/WordReveal";
+import { Container, PageHero } from "@/components/site/ui";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -17,23 +16,20 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const socials = [
-  { label: "Instagram", href: siteConfig.socials.instagram, icon: FaInstagram },
-  { label: "TikTok", href: siteConfig.socials.tiktok, icon: FaTiktok },
+  { label: "Instagram", href: siteConfig.socials.instagram },
+  { label: "TikTok", href: siteConfig.socials.tiktok },
 ];
 
 const reassurance = [
   {
-    icon: CalendarCheck,
     title: "Sur rendez-vous",
     text: "Nous vous accueillons au cabinet, à Atigangomé Sanol, pour échanger autour de votre projet.",
   },
   {
-    icon: MessagesSquare,
     title: "À distance aussi",
     text: "Échanges possibles en visioconférence ou sur WhatsApp, où que vous soyez.",
   },
   {
-    icon: Globe2,
     title: "Togo et diaspora",
     text: "Nous accompagnons des projets à Lomé, partout au Togo et pour la diaspora.",
   },
@@ -43,125 +39,89 @@ export default function ContactPage() {
   return (
     <main>
       <PageHero
-        badge="Contact"
-        title={
-          <>
-            Parlons de
-            <span className="text-brand"> votre projet.</span>
-          </>
-        }
+        title="Parlons de votre projet."
         intro="Une idée, un projet de construction ou simplement une première réflexion ? Échangeons ensemble et donnons forme à votre vision."
-        aside={
-          <div className="flex flex-col justify-between gap-12 rounded-[2rem] bg-brand px-6 py-12 text-white sm:px-10 lg:px-12 lg:pb-12 lg:pt-36">
-            <div>
-              <Badge tone="outline-light">Nos coordonnées</Badge>
-              <p className="mt-6 max-w-sm text-lg leading-8 text-white/80">
-                Chaque projet commence par une conversation.
-              </p>
-            </div>
-
-            <ContactDetails />
-
-            <div className="flex items-center gap-3 border-t border-white/10 pt-7">
-              <span className="text-[13px] text-white/55">Suivez notre travail</span>
-              {socials.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 transition-colors hover:bg-white hover:text-ink"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-        }
       />
 
-      {/* =====================================================
-          FORMULAIRE
-      ====================================================== */}
+      {/* COORDONNÉES + FORMULAIRE */}
 
-      <section className="py-24 sm:py-32">
+      <section data-hide-whatsapp className="pb-24 pt-6 sm:pb-32 lg:pb-44 lg:pt-12">
         <Container>
-          <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-            <Reveal>
-              <SectionHeading
-                badge="Formulaire"
-                title={
-                  <>
-                    Décrivez-nous
-                    <span className="text-taupe"> votre projet.</span>
-                  </>
-                }
-                intro="Votre message est transmis directement à notre équipe. Plus vous nous donnez de détails (type de projet, ville, surface, budget, délais), plus notre réponse sera précise."
-              />
-
-              <ul className="mt-12 space-y-8 border-t border-line pt-10">
-                {reassurance.map(({ icon: Icon, title, text }) => (
-                  <li key={title} className="flex gap-5">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-brand ring-1 ring-black/5">
-                      <Icon size={20} strokeWidth={1.4} />
-                    </span>
-                    <span>
-                      <span className="block text-lg tracking-[-0.01em] text-ink">{title}</span>
-                      <span className="mt-1.5 block text-[15px] leading-7 text-taupe">{text}</span>
-                    </span>
-                  </li>
+          <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <ContactDetails />
+              <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-taupe">
+                Suivez notre travail
+                {socials.map(({ label, href }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="trace text-ink"
+                  >
+                    {label}
+                  </a>
                 ))}
-              </ul>
+              </p>
             </Reveal>
 
-            <Reveal delay={0.08} className="rounded-[2rem] bg-white px-6 py-10 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
-              <p className="text-[13px] text-taupe">Les champs marqués * sont obligatoires</p>
-              <div className="mt-8">
+            <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+              <div className="bg-plaster px-6 py-10 sm:px-12 sm:py-14 xl:px-16 xl:py-16">
+                <h2 className="display display-md text-balance">Décrivez-le en quelques lignes.</h2>
+                <p className="mb-10 mt-4 max-w-lg text-base leading-7 text-taupe">
+                  Type de projet, ville, surface, budget, délais : plus vous nous
+                  donnez de détails, plus notre réponse sera précise. Les champs
+                  marqués * sont obligatoires.
+                </p>
                 <ContactForm idPrefix="contact-page" />
               </div>
             </Reveal>
           </div>
+
+          <ul className="mt-20 grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:mt-32">
+            {reassurance.map(({ title, text }, index) => (
+              <li key={title}>
+                <Reveal delay={index * 0.08} className="border-t border-line pt-6">
+                  <h3 className="text-xl font-medium tracking-[-0.015em]">{title}</h3>
+                  <p className="mt-2 max-w-sm text-base leading-7 text-taupe">{text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
-      {/* =====================================================
-          CARTE
-      ====================================================== */}
+      {/* CARTE */}
 
-      <section className="pb-24 sm:pb-32">
-        <Container>
-          <Reveal>
-            <SectionHeading
-              badge="Localisation"
-              title={
-                <>
-                  Venez nous
-                  <span className="text-brand"> rencontrer.</span>
-                </>
-              }
-              intro={`Notre cabinet est situé à ${siteConfig.address.street}, à ${siteConfig.address.city}. Nous vous accueillons sur rendez-vous pour imaginer ensemble les premières lignes de votre projet.`}
-            />
+      <section className="grid lg:grid-cols-12">
+        <div className="bg-brand px-[clamp(1.25rem,5vw,6rem)] py-16 text-white sm:py-20 lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:gap-16 lg:py-24">
+          <WordReveal
+            as="h2"
+            text="Venez nous rencontrer."
+            className="display display-lg text-balance"
+          />
+          <Reveal className="mt-8 lg:mt-0">
+            <address className="text-xl not-italic leading-8 tracking-[-0.01em]">
+              {siteConfig.address.street}
+              <br />
+              {siteConfig.address.city}, {siteConfig.address.countryName}
+            </address>
+            <p className="mt-4 max-w-sm text-base leading-7 text-white/85">
+              Nous vous accueillons sur rendez-vous pour imaginer ensemble les
+              premières lignes de votre projet.
+            </p>
           </Reveal>
-
-          <Reveal delay={0.08} className="relative mt-14 h-[420px] overflow-hidden rounded-[2rem] bg-sand-soft sm:h-[520px] lg:mt-16">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3966.405004675778!2d1.1401157749902824!3d6.2101935937776735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMTInMzYuNyJOIDHCsDA4JzMzLjciRQ!5e0!3m2!1sfr!2stg!4v1761693680740!5m2!1sfr!2stg"
-              className="absolute inset-0 h-full w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Localisation de Gikora Architects à Lomé"
-            />
-
-            <div className="absolute bottom-4 left-4 right-4 rounded-[1.25rem] bg-white/95 p-5 backdrop-blur sm:bottom-6 sm:left-6 sm:right-auto sm:p-6">
-              <p className="text-[12px] text-taupe">Gikora Architects</p>
-              <p className="mt-1 text-[15px] text-ink">
-                {siteConfig.address.street} · {siteConfig.address.city},{" "}
-                {siteConfig.address.countryName}
-              </p>
-            </div>
-          </Reveal>
-        </Container>
+        </div>
+        <div className="relative h-[420px] bg-plaster sm:h-[520px] lg:col-span-7 lg:h-[82svh]">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3966.405004675778!2d1.1401157749902824!3d6.2101935937776735!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNsKwMTInMzYuNyJOIDHCsDA4JzMzLjciRQ!5e0!3m2!1sfr!2stg!4v1761693680740!5m2!1sfr!2stg"
+            className="absolute inset-0 h-full w-full saturate-[.35] transition-[filter] duration-700 hover:saturate-100"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Localisation de Gikora Architects à Lomé"
+          />
+        </div>
       </section>
     </main>
   );

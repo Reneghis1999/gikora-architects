@@ -4,24 +4,31 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Hero épinglé (animation au défilement, façon Reinvent Labs) :
-   écrans d'ordinateur (y compris avec mise à l'échelle Windows 125 %) */
-@custom-variant pin (@media (min-width: 1024px) and (min-height: 620px));
+/* Sections épinglées, animées par le défilement. Les mêmes conditions sont
+   reprises en JavaScript (src/components/site/useScrub.ts).
+   - story : hero et méthode, du mobile à l'ordinateur
+   - rail  : galerie horizontale des réalisations, ordinateur uniquement
+             (y compris avec une mise à l'échelle Windows de 125 %) */
+@custom-variant story (@media (min-height: 520px) and (prefers-reduced-motion: no-preference));
+@custom-variant rail (@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference));
 
 /* =========================================================
-   CHARTE GIKORA — palette chaude, inspirée des matériaux
-   (enduit, sable, bois) et de la couleur de marque.
+   CHARTE GIKORA
+   Papier, plâtre, encre — et une seule couleur d'accent :
+   le brun architectural de la marque (#8b5e3c).
 ========================================================== */
 
 @theme {
-  --color-canvas: #f4f0ea;
-  --color-ink: #1d1915;
-  --color-taupe: #6d645b;
-  --color-brand: #5a3e2b;
-  --color-deep: #261d16;
-  --color-sand: #e6d9c6;
-  --color-sand-soft: #efe7db;
-  --color-line: #e3dbcf;
+  --color-paper: #ffffff;
+  --color-plaster: #eceae6;
+  --color-ink: #17120e;
+  --color-taupe: #665e56;
+  --color-brand: #8b5e3c;
+  --color-deep: #1f1610;
+  --color-line: #d9d5ce;
+
+  --ease-line: cubic-bezier(0.65, 0, 0.15, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -29,9 +36,9 @@
   --color-foreground: var(--foreground);
 
   /* FONT SYSTEM */
-  --font-sans: var(--font-questrial), Questrial, sans-serif;
+  --font-sans: var(--font-mona), "Mona Sans", sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-questrial), Questrial, sans-serif;
+  --font-heading: var(--font-mona), "Mona Sans", sans-serif;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -152,30 +159,216 @@ html {
 
   html,
   body {
-    @apply bg-canvas text-ink antialiased;
-    font-family: var(--font-questrial), Questrial, sans-serif;
+    @apply bg-paper text-ink antialiased;
+    font-family: var(--font-mona), "Mona Sans", sans-serif;
   }
 
   ::selection {
-    @apply bg-sand text-ink;
+    @apply bg-brand text-white;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand;
+    @apply outline-2 outline-offset-4 outline-brand;
   }
+}
+
+/* =========================================================
+   TYPOGRAPHIE
+   Une seule famille (Mona Sans), deux chasses : étendue et
+   légère pour les titres, normale pour le texte courant.
+========================================================== */
+
+@utility display {
+  font-stretch: 125%;
+  font-weight: 360;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+@utility display-xl {
+  font-size: clamp(2.6rem, 6.1vw, 7.25rem);
+}
+
+@utility display-lg {
+  font-size: clamp(2.1rem, 4.3vw, 5rem);
+}
+
+@utility display-md {
+  font-size: clamp(1.6rem, 2.5vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+@utility lede {
+  font-size: clamp(1.0625rem, 1.25vw, 1.3rem);
+  line-height: 1.55;
+}
+
+/* =========================================================
+   LE TRAIT — signature du site
+   Une ligne traverse l'image et la révèle : loader, hero,
+   apparitions et survols reprennent le même geste.
+========================================================== */
+
+/* Avancement du hero : --intro à l'ouverture, --p au défilement */
+@property --intro {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+/* Parallaxe légère, sans JavaScript, là où le navigateur le permet */
+@utility parallax {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      scale: 1.14;
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes parallax {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Soulignement qui se trace au survol */
+@utility trace {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  transition: background-size 0.5s var(--ease-line);
+
+  &:hover,
+  &:focus-visible,
+  .group:hover &,
+  &[aria-current="page"],
+  &[aria-current="true"] {
+    background-size: 100% 1px;
+  }
+}
+
+/* Trame de papier millimétré */
+@utility grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(139 94 60 / 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(139 94 60 / 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Questions / réponses : ouverture en douceur (amélioration progressive) */
+@supports (interpolate-size: allow-keywords) {
+  details[data-smooth] {
+    interpolate-size: allow-keywords;
+  }
+
+  details[data-smooth]::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.45s var(--ease-settle),
+      content-visibility 0.45s allow-discrete;
+  }
+
+  details[data-smooth][open]::details-content {
+    height: auto;
+  }
+}
+
+/* =========================================================
+   LOADER — une feuille, un trait, puis la page.
+   Entièrement en CSS : il ne dépend pas du JavaScript.
+========================================================== */
+
+@keyframes loader-line {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes loader-mark {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes loader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Déjà vu pendant la session (ou mouvements réduits) : pas de loader */
+.loader-seen [data-loader] {
+  display: none !important;
+}
+
+/* =========================================================
+   TRANSITIONS ENTRE LES PAGES
+   La photo d'un projet s'agrandit jusqu'à sa fiche.
+========================================================== */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(.projet) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--ease-line);
+}
+
+::view-transition-old(.projet),
+::view-transition-new(.projet) {
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-/* Loader déjà vu pendant la session : masqué avant l'hydratation */
-.loader-seen [data-loader] {
-  display: none !important;
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }
 
-/* Galerie plein écran au-dessus de la fiche projet et du menu */
+/* Galerie plein écran au-dessus du menu */
 .yarl__portal {
   z-index: 10050 !important;
 }

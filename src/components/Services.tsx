@@ -1,167 +1,197 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import Reveal from "@/components/site/Reveal";
-import StackedCards from "@/components/site/StackedCards";
-import { Badge, Container, SectionHeading } from "@/components/site/ui";
+import { ButtonLink, Container, SectionHead } from "@/components/site/ui";
 import { cn } from "@/lib/utils";
 
 const services = [
   {
-    id: "01",
-    title: "Études architecturales",
+    title: "Architecture",
     description:
-      "Conception de projets architecturaux contemporains, de l’esquisse à la validation technique.",
+      "Des bâtiments contemporains, de l’esquisse à la validation technique et au permis de construire.",
     points: ["Esquisse et avant-projet", "Plans techniques", "Dossier de permis de construire"],
+    image: "/images/projets/complexe-scolaire/2.webp",
+    alt: "Façade en terre cuite ajourée d’un complexe scolaire à Lomé",
+    focus: "object-[42%_50%]",
+  },
+  {
+    title: "Conception architecturale",
+    description:
+      "Votre projet visible avant d’exister : volumes, lumière et matières validés en images.",
+    points: ["Modélisation 3D", "Rendus photoréalistes", "Vues intérieures et extérieures"],
     image: "/images/services/etude-conception.webp",
-    theme: "white",
+    alt: "Équipe de Gikora Architects travaillant sur un plan",
+    focus: "object-center",
   },
   {
-    id: "02",
-    title: "Design d’intérieur",
+    title: "Construction",
     description:
-      "Création d’espaces intérieurs élégants, fonctionnels et adaptés aux usages modernes.",
-    points: ["Aménagement des espaces", "Choix des matériaux", "Ambiances et finitions"],
-    image: "/images/accueil/projet-3.webp",
-    theme: "deep",
-  },
-  {
-    id: "03",
-    title: "Modélisation 3D",
-    description:
-      "Visualisation architecturale photoréaliste pour donner vie aux projets avant leur construction.",
-    points: ["Rendus photoréalistes", "Vues intérieures et extérieures", "Validation avant travaux"],
-    image: "/images/accueil/projet-2.webp",
-    theme: "sand",
-  },
-  {
-    id: "04",
-    title: "Suivi de chantier",
-    description:
-      "Supervision rigoureuse des travaux pour garantir la fidélité entre la conception et la réalisation.",
+      "La réalisation des travaux et leur supervision, pour que le bâti reste fidèle au dessin.",
     points: ["Contrôle de la qualité", "Maîtrise du budget et des délais", "Rapports réguliers"],
     image: "/images/services/suivi-de-chantier-equipe.webp",
-    theme: "white",
+    alt: "Ingénieurs en réunion sur un terrain de chantier",
+    focus: "object-[70%_50%]",
   },
   {
-    id: "05",
-    title: "Aménagement urbain",
+    title: "Aménagement et espaces",
     description:
-      "Conception d’espaces urbains harmonieux, pensés pour les usages, les flux humains et leur environnement.",
-    points: ["Espaces publics", "Organisation des flux", "Intégration paysagère"],
-    image: "/images/services/amenagement-urbain.jpg",
-    theme: "deep",
+      "Des intérieurs élégants et des espaces extérieurs pensés pour les usages de tous les jours.",
+    points: ["Design d’intérieur", "Matériaux, ambiances et finitions", "Aménagement urbain"],
+    image: "/images/projets/f-e-appartement/1.webp",
+    alt: "Cuisine en bois clair et escalier hélicoïdal du projet F-E Appartement",
+    focus: "object-center",
   },
-] as const;
-
-const otherExpertises = [
-  "Expertise immobilière",
-  "Assistance à la maîtrise d’ouvrage",
-  "Construction et suivi des travaux",
+  {
+    title: "Accompagnement des projets",
+    description:
+      "Un interlocuteur du premier échange à la livraison, sur place ou depuis l’étranger.",
+    points: ["Assistance à la maîtrise d’ouvrage", "Expertise immobilière", "Espace Diaspora"],
+    image: "/team/3.jpg",
+    alt: "Trois membres de l’équipe Gikora Architects",
+    focus: "object-[50%_20%]",
+  },
 ];
 
-const themes = {
-  white: { card: "bg-white text-ink", muted: "text-taupe", line: "border-line", chip: "sand" as const },
-  deep: { card: "bg-deep text-white", muted: "text-white/60", line: "border-white/10", chip: "outline-light" as const },
-  sand: { card: "bg-sand text-ink", muted: "text-ink/65", line: "border-ink/10", chip: "white" as const },
-};
-
 export default function Services() {
+  const [active, setActive] = useState(0);
+  const [previous, setPrevious] = useState(0);
+
+  const select = (index: number) => {
+    if (index === active) return;
+    setPrevious(active);
+    setActive(index);
+  };
+
   return (
-    <section id="services" className="scroll-mt-28 pb-24 sm:pb-36">
+    <section id="services" className="bg-deep py-24 text-white sm:py-32 lg:py-40">
       <Container>
-        <Reveal>
-          <SectionHeading
-            badge="Expertises"
-            title={
-              <>
-                Une approche globale
-                <span className="text-taupe"> de l’architecture.</span>
-              </>
-            }
-            intro="Nous combinons créativité, maîtrise technique et vision contemporaine pour accompagner chaque projet, de la première idée jusqu’à sa réalisation."
-          />
-        </Reveal>
+        <SectionHead
+          tone="light"
+          title="Une approche globale de l’architecture."
+          intro="Créativité, maîtrise technique et vision contemporaine, de la première idée jusqu’à la réalisation."
+        />
 
-        <StackedCards className="mt-14 flex flex-col gap-6 lg:mt-20 lg:gap-10">
-          {services.map((service, index) => {
-            const theme = themes[service.theme];
+        <div className="mt-14 grid gap-x-10 lg:mt-24 lg:grid-cols-12">
+          {/* LISTE — un métier ouvert à la fois */}
 
-            return (
-              <article
-                key={service.id}
-                className={cn(
-                  "sticky top-24 grid origin-top gap-10 rounded-[2rem] p-6 sm:p-12 lg:grid-cols-2 lg:items-center lg:gap-20 lg:p-16",
-                  theme.card
-                )}
-              >
+          <ul className="border-t border-white/20 lg:col-span-6">
+            {services.map((service, index) => {
+              const open = index === active;
+
+              return (
+                <li key={service.title} className="border-b border-white/20">
+                  <h3>
+                    <button
+                      type="button"
+                      id={`service-${index}`}
+                      aria-expanded={open}
+                      aria-controls={`service-${index}-details`}
+                      onClick={() => select(index)}
+                      className="group flex w-full cursor-pointer items-center justify-between gap-6 py-5 text-left sm:py-7"
+                    >
+                      <span
+                        className={cn(
+                          "display text-[clamp(1.55rem,2.75vw,3.1rem)] transition-[opacity,translate] duration-700 ease-settle",
+                          open
+                            ? "opacity-100"
+                            : "opacity-45 group-hover:translate-x-3 group-hover:opacity-100"
+                        )}
+                      >
+                        {service.title}
+                      </span>
+                      {/* Le + devient un trait */}
+                      <span aria-hidden="true" className="relative size-5 shrink-0">
+                        <span className="absolute left-0 top-1/2 h-px w-full bg-current" />
+                        <span
+                          className={cn(
+                            "absolute left-1/2 top-0 h-full w-px bg-current transition-transform duration-500 ease-line",
+                            open && "scale-y-0"
+                          )}
+                        />
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={`service-${index}-details`}
+                    role="region"
+                    aria-labelledby={`service-${index}`}
+                    inert={!open}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-700 ease-settle",
+                      open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="grid gap-x-10 gap-y-6 pb-9 sm:grid-cols-2">
+                        <p className="lede max-w-md text-white/75">{service.description}</p>
+                        <ul className="space-y-2.5 text-[15px] text-white/75">
+                          {service.points.map((point) => (
+                            <li key={point} className="flex gap-3">
+                              <span
+                                aria-hidden="true"
+                                className="mt-[0.7em] h-px w-4 shrink-0 bg-[#c79a72]"
+                              />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+
+                        <div className="relative aspect-[4/3] overflow-hidden sm:col-span-2 lg:hidden">
+                          <Image
+                            src={service.image}
+                            alt={service.alt}
+                            fill
+                            sizes="100vw"
+                            className={cn("object-cover", service.focus)}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* IMAGE — balayée par le trait à chaque changement */}
+
+          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block">
+            <div className="sticky top-28 aspect-[4/5] max-h-[calc(100svh-9rem)] w-full overflow-hidden bg-white/5">
+              {services.map((service, index) => (
                 <div
+                  key={service.title}
+                  aria-hidden={index !== active}
                   className={cn(
-                    "flex flex-col justify-between gap-12",
-                    index % 2 === 1 && "lg:order-2"
+                    "absolute inset-0",
+                    index === active
+                      ? "z-20 motion-safe:animate-[wipe_1s_var(--ease-line)]"
+                      : index === previous
+                        ? "z-10"
+                        : "invisible"
                   )}
                 >
-                  <div>
-                    <Badge tone={theme.chip}>{service.id}</Badge>
-                    <h3 className="mt-6 text-3xl tracking-[-0.035em] sm:text-4xl lg:text-5xl">
-                      {service.title}
-                    </h3>
-                    <p className={cn("mt-6 max-w-md text-base leading-8 sm:text-lg", theme.muted)}>
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <ul className={cn("border-t", theme.line)}>
-                    {service.points.map((point) => (
-                      <li
-                        key={point}
-                        className={cn("flex items-center justify-between border-b py-5 text-[15px]", theme.line)}
-                      >
-                        {point}
-                        <ArrowUpRight size={16} strokeWidth={1.5} className={theme.muted} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] lg:aspect-[5/4]">
                   <Image
                     src={service.image}
-                    alt={`${service.title} — Gikora Architects`}
+                    alt={service.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                    className="object-cover"
+                    sizes="42vw"
+                    className={cn("object-cover", service.focus)}
                   />
                 </div>
-              </article>
-            );
-          })}
-        </StackedCards>
-
-        {/* AUTRES EXPERTISES */}
-
-        <div className="mt-6 flex flex-col gap-6 rounded-[2rem] bg-white p-6 sm:p-10 lg:mt-10 lg:flex-row lg:items-center lg:justify-between lg:px-16">
-          <p className="text-[15px] text-taupe">Également :</p>
-          <ul className="flex flex-wrap gap-2">
-            {otherExpertises.map((item) => (
-              <li key={item}>
-                <Badge tone="sand" className="px-4 py-2.5 text-[14px]">
-                  {item}
-                </Badge>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 text-[15px] text-ink"
-          >
-            <span className="border-b border-ink/30 pb-0.5 transition-colors group-hover:border-ink">
-              Parlons de votre projet
-            </span>
-            <ArrowUpRight size={16} strokeWidth={1.5} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </Link>
+              ))}
+            </div>
+          </div>
         </div>
+
+        <Reveal className="mt-14">
+          <ButtonLink href="/contact" variant="light">
+            Parler de mon projet
+          </ButtonLink>
+        </Reveal>
       </Container>
     </section>
   );

@@ -14,7 +14,7 @@
 - **Next.js 16 (App Router, Turbopack)** · **React 19** · **TypeScript**
 - **Tailwind CSS 4** · **shadcn/ui** · **Lucide Icons** · **Framer Motion**
 - **Resend** pour l’envoi des emails des formulaires
-- **next/image** (AVIF/WebP) et **next/font** (Questrial auto-hébergée)
+- **next/image** (AVIF/WebP) et **next/font** (Mona Sans variable, auto-hébergée)
 
 ## Démarrage
 
@@ -30,8 +30,9 @@ Autres commandes : `npm run build`, `npm start`, `npm run lint`.
 
 | Route        | Contenu                                          |
 | ------------ | ------------------------------------------------ |
-| `/`          | Accueil (hero, chiffres, à propos, projets, services, FAQ…) |
-| `/projects`  | Portfolio complet avec galerie                   |
+| `/`          | Accueil (hero, cabinet, réalisations, services, méthode, avis, FAQ, contact) |
+| `/projects`  | Portfolio complet, filtrable par type            |
+| `/projects/[slug]` | Fiche de chaque projet : intention, vues, projet suivant |
 | `/team`      | Équipe                                           |
 | `/diaspora`  | Espace Diaspora + formulaire (email + WhatsApp)  |
 | `/contact`   | Coordonnées, formulaire de contact, carte        |
@@ -79,7 +80,23 @@ En cas d’échec d’envoi, le visiteur voit un message l’invitant à écrire
 
 ## 🎨 Design
 
-Charte inspirée de Reinvent Labs (grandes cartes arrondies, menu flottant en pilules, boutons avec flèche) et de Veone (typographie Questrial, chiffres clés, étapes, bloc contact). Couleurs définies dans `src/app/globals.css` (`canvas`, `ink`, `brand`, `deep`, `sand`…) et composants partagés dans `src/components/site/ui.tsx`.
+**L’idée : le trait.** Une fine ligne brune transforme l’esquisse en bâtiment dans le hero, puis revient partout : ouverture des images, survols, changement de service, plan dessiné étape par étape.
+
+- **Typographie** : Mona Sans variable, en chasse étendue et graisse légère pour les titres (utilitaires `display`, `display-xl`, `display-lg`, `display-md`), en chasse normale pour les textes.
+- **Couleurs** (`src/app/globals.css`) : `paper` (blanc), `plaster` (gris chaud), `ink`, `taupe`, `brand` (`#8b5e3c`), `deep` et `line`.
+- **Principes** : angles nets, filets fins plutôt que cartes, grandes images, titres à gauche et textes décalés à droite.
+- **Composants partagés** : `src/components/site/` (boutons, titres, révélations, plan, image de projet).
+
+### Animations
+
+- Les sections épinglées (hero, réalisations, méthode) suivent le défilement via `useScrub`, sans re-rendu React.
+- Elles ne s’activent que si l’écran est assez grand (variantes Tailwind `story:` et `rail:`) ; sinon la section défile normalement.
+- `prefers-reduced-motion` est respecté : le contenu complet s’affiche sans animation.
+- Entre la liste des projets et une fiche, l’image se prolonge grâce aux View Transitions.
+
+### Ajouter un projet
+
+Tout se passe dans `src/lib/projects.ts` : ajouter une entrée (textes, images et leurs dimensions). La fiche, les filtres, le sitemap et les métadonnées suivent automatiquement. Pour la mettre en avant sur l’accueil, ajouter son `slug` à `featuredSlugs`.
 
 Version précédente du design conservée sur la branche `sauvegarde/avant-refonte-design`.
 
@@ -119,7 +136,9 @@ src/
 │   ├── sitemap.ts robots.ts manifest.ts not-found.tsx
 │   └── favicon.ico icon.png apple-icon.png
 ├── components/                 # Sections de la page d'accueil, Navbar, Footer…
+│   └── site/                   # Composants partagés de la charte
 └── lib/
+    ├── projects.ts             # Tous les projets (source unique)
     ├── site.ts                 # Coordonnées, réseaux, URL du site (source unique)
     ├── seo.ts                  # Métadonnées par page
     ├── email-templates.ts      # Emails HTML + texte

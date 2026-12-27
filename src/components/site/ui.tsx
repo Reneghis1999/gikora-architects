@@ -1,13 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
+import Reveal from "@/components/site/Reveal";
+import WordReveal from "@/components/site/WordReveal";
 import { cn } from "@/lib/utils";
 
 /* =========================================================
    PRIMITIVES DE LA CHARTE GIKORA
-   Cartes très arrondies, pastilles et boutons "pilule"
-   (inspiration Reinvent Labs) + étiquettes sobres et
-   typographie Questrial (inspiration Veone).
+   Angles nets, filets fins, grands titres en chasse étendue.
+   Le brun de la marque n'apparaît que là où il compte.
 ========================================================== */
 
 export function Container({
@@ -18,67 +20,60 @@ export function Container({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-[1440px] px-3 sm:px-5", className)}>
+    <div
+      className={cn(
+        "mx-auto w-full max-w-[1760px] px-[clamp(1.25rem,5vw,6rem)]",
+        className
+      )}
+    >
       {children}
     </div>
   );
 }
 
-type BadgeTone = "sand" | "white" | "dark" | "outline-light";
+type ButtonVariant = "primary" | "secondary" | "light" | "outline-light";
 
-const badgeTones: Record<BadgeTone, string> = {
-  sand: "bg-sand text-ink",
-  white: "bg-white text-ink ring-1 ring-black/5",
-  dark: "bg-deep text-white",
-  "outline-light": "bg-white/10 text-white ring-1 ring-white/15",
+/* L'aplat (::before) glisse de gauche à droite au survol */
+const buttonVariants: Record<ButtonVariant, string> = {
+  primary: "bg-ink text-white before:bg-brand",
+  secondary:
+    "bg-paper text-ink ring-1 ring-inset ring-ink/20 before:bg-ink hover:text-white focus-visible:text-white",
+  light: "bg-paper text-ink before:bg-ink hover:text-white focus-visible:text-white",
+  "outline-light":
+    "text-white ring-1 ring-inset ring-white/40 before:bg-white hover:text-ink focus-visible:text-ink",
 };
 
-export function Badge({
-  children,
-  tone = "sand",
-  className,
-}: {
-  children: React.ReactNode;
-  tone?: BadgeTone;
-  className?: string;
-}) {
+export const buttonClass = (variant: ButtonVariant = "primary", className?: string) =>
+  cn(
+    "group/button relative isolate inline-flex h-14 cursor-pointer items-center justify-between gap-6 overflow-hidden px-6 text-[15px] font-medium transition-colors duration-500 ease-line",
+    "before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:transition-transform before:duration-500 before:ease-line",
+    "hover:before:origin-left hover:before:scale-x-100 focus-visible:before:origin-left focus-visible:before:scale-x-100",
+    buttonVariants[variant],
+    className
+  );
+
+/** Flèche qui sort par la droite et revient par la gauche au survol. */
+export function ArrowSlide({ className }: { className?: string }) {
   return (
     <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] leading-none",
-        badgeTones[tone],
-        className
-      )}
+      aria-hidden="true"
+      className={cn("relative block size-[18px] shrink-0 overflow-hidden", className)}
     >
-      {children}
+      {[0, 1].map((copy) => (
+        <ArrowRight
+          key={copy}
+          strokeWidth={1.6}
+          className={cn(
+            "absolute inset-0 size-full transition-transform duration-500 ease-line",
+            copy === 0
+              ? "group-hover/button:translate-x-[120%]"
+              : "-translate-x-[120%] group-hover/button:translate-x-0"
+          )}
+        />
+      ))}
     </span>
   );
 }
-
-type ButtonVariant = "primary" | "secondary" | "light" | "outline" | "outline-light";
-
-const buttonVariants: Record<ButtonVariant, { base: string; circle: string }> = {
-  primary: {
-    base: "bg-deep text-white hover:bg-brand",
-    circle: "bg-sand text-ink",
-  },
-  secondary: {
-    base: "bg-sand text-ink hover:bg-[#dccbb3]",
-    circle: "bg-white text-ink",
-  },
-  light: {
-    base: "bg-white text-ink hover:bg-sand-soft",
-    circle: "bg-deep text-white",
-  },
-  outline: {
-    base: "text-ink ring-1 ring-inset ring-ink/15 hover:bg-white",
-    circle: "bg-ink text-white",
-  },
-  "outline-light": {
-    base: "text-white ring-1 ring-inset ring-white/25 hover:bg-white/10",
-    circle: "bg-white text-ink",
-  },
-};
 
 export function ButtonLink({
   href,
@@ -96,28 +91,11 @@ export function ButtonLink({
   external?: boolean;
   className?: string;
 } & Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "className">) {
-  const styles = buttonVariants[variant];
-
-  const classes = cn(
-    "group inline-flex h-14 items-center gap-3 rounded-full text-[15px] transition-colors duration-300",
-    arrow ? "pl-6 pr-2" : "px-6",
-    styles.base,
-    className
-  );
-
+  const classes = buttonClass(variant, className);
   const content = (
     <>
       <span>{children}</span>
-      {arrow && (
-        <span
-          className={cn(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45",
-            styles.circle
-          )}
-        >
-          <ArrowUpRight size={17} strokeWidth={1.6} />
-        </span>
-      )}
+      {arrow && <ArrowSlide />}
     </>
   );
 
@@ -136,57 +114,98 @@ export function ButtonLink({
   );
 }
 
-export function SectionHeading({
-  badge,
+/** Lien de texte : filet qui se trace, flèche qui avance. */
+export function TextLink({
+  href,
+  children,
+  className,
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn("group/button inline-flex items-center gap-3 text-[15px] font-medium", className)}
+    >
+      <span className="border-b border-current/30 pb-1 transition-colors duration-300 group-hover/button:border-current">
+        {children}
+      </span>
+      <ArrowSlide />
+    </Link>
+  );
+}
+
+/** Titre de section à gauche, texte décalé à droite. */
+export function SectionHead({
   title,
   intro,
   action,
-  tone = "dark",
   className,
+  tone = "dark",
 }: {
-  badge?: string;
-  title: React.ReactNode;
+  title: string;
   intro?: React.ReactNode;
   action?: React.ReactNode;
-  tone?: "dark" | "light";
   className?: string;
+  tone?: "dark" | "light";
 }) {
-  const light = tone === "light";
-
   return (
     <div
       className={cn(
-        "flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between",
+        "grid gap-x-10 gap-y-7 lg:grid-cols-12 lg:items-end",
         className
       )}
     >
-      <div className="max-w-3xl">
-        {badge && (
-          <Badge tone={light ? "outline-light" : "sand"} className="mb-6">
-            {badge}
-          </Badge>
-        )}
-        <h2
-          className={cn(
-            "text-4xl leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-[3.6rem]",
-            light ? "text-white" : "text-ink"
+      <WordReveal
+        as="h2"
+        text={title}
+        className="display display-lg text-balance lg:col-span-7"
+      />
+      {(intro || action) && (
+        <Reveal delay={0.12} className="lg:col-span-4 lg:col-start-9">
+          {intro && (
+            <p className={cn("lede max-w-xl", tone === "light" ? "text-white/70" : "text-taupe")}>
+              {intro}
+            </p>
           )}
-        >
-          {title}
-        </h2>
-        {intro && (
-          <p
-            className={cn(
-              "mt-6 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8",
-              light ? "text-white/65" : "text-taupe"
-            )}
-          >
-            {intro}
-          </p>
-        )}
-      </div>
-      {action && <div className="shrink-0">{action}</div>}
+          {action && <div className={intro ? "mt-7" : undefined}>{action}</div>}
+        </Reveal>
+      )}
     </div>
+  );
+}
+
+/** En-tête des pages intérieures. */
+export function PageHero({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <section className="pb-12 pt-36 sm:pb-16 sm:pt-44 lg:pt-52">
+      <Container>
+        <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-end">
+          <WordReveal
+            as="h1"
+            immediate
+            text={title}
+            className="display display-xl text-balance lg:col-span-8"
+          />
+          {(intro || children) && (
+            <Reveal delay={0.25} className="lg:col-span-4 lg:pb-2">
+              {intro && <p className="lede max-w-xl text-taupe">{intro}</p>}
+              {children}
+            </Reveal>
+          )}
+        </div>
+      </Container>
+    </section>
   );
 }
 
@@ -206,69 +225,14 @@ export function LogoLockup({
         alt=""
         width={64}
         height={63}
-        className="h-8 w-8"
+        className="size-9"
       />
-      <span className="leading-none">
-        <span
-          className={cn(
-            "block text-[15px] tracking-[0.2em]",
-            light ? "text-white" : "text-ink"
-          )}
-        >
-          GIKORA
+      <span className={cn("leading-none", light ? "text-white" : "text-ink")}>
+        <span className="block text-[17px] font-medium tracking-[-0.01em] [font-stretch:125%]">
+          Gikora
         </span>
-        <span
-          className={cn(
-            "mt-1 block text-[9px] tracking-[0.42em]",
-            light ? "text-white/55" : "text-taupe"
-          )}
-        >
-          ARCHITECTS
-        </span>
+        <span className="mt-1 block text-[11.5px] opacity-70">Architects</span>
       </span>
     </span>
-  );
-}
-
-/** En-tête de page intérieure : grande carte blanche arrondie. */
-export function PageHero({
-  badge,
-  title,
-  intro,
-  children,
-  aside,
-}: {
-  badge: string;
-  title: React.ReactNode;
-  intro?: React.ReactNode;
-  children?: React.ReactNode;
-  aside?: React.ReactNode;
-}) {
-  return (
-    <section className="pt-3 sm:pt-5">
-      <Container>
-        {/* Le menu (fixe) vient se poser en haut de ce bloc */}
-        <div
-          className={cn(
-            "grid gap-3",
-            aside ? "lg:grid-cols-[1.15fr_0.85fr]" : ""
-          )}
-        >
-          <div className="rounded-[2rem] bg-white px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-40 lg:px-14 lg:pb-20 lg:pt-44">
-            <Badge>{badge}</Badge>
-            <h1 className="mt-7 max-w-4xl text-[2.8rem] leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[5rem]">
-              {title}
-            </h1>
-            {intro && (
-              <p className="mt-7 max-w-2xl text-base leading-7 text-taupe sm:text-lg sm:leading-8">
-                {intro}
-              </p>
-            )}
-            {children}
-          </div>
-          {aside}
-        </div>
-      </Container>
-    </section>
   );
 }

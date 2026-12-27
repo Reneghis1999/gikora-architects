@@ -1,93 +1,94 @@
 import Image from "next/image";
-import { Compass, Layers, PencilRuler, ShieldCheck } from "lucide-react";
 
-import Reveal from "@/components/site/Reveal";
-import { ButtonLink, Container, SectionHeading } from "@/components/site/ui";
+import Reveal, { RevealImage } from "@/components/site/Reveal";
+import { Container, SectionHead, TextLink } from "@/components/site/ui";
 
-const values = [
-  {
-    icon: Compass,
-    title: "Notre vision",
-    text: "Transformer les idées en espaces qui conjuguent créativité, fonctionnalité et identité.",
-  },
-  {
-    icon: Layers,
-    title: "Notre approche",
-    text: "Une architecture exigeante, pensée pour dialoguer avec son contexte et évoluer avec le temps.",
-  },
-  {
-    icon: PencilRuler,
-    title: "Maîtrise technique",
-    text: "Des plans précis et des rendus 3D réalistes pour valider chaque choix avant de construire.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Accompagnement",
-    text: "Un suivi rigoureux, du premier échange à la livraison, sur place ou à distance.",
-  },
+const commitments = [
+  "Architecte agréé ONAT",
+  "Rendus 3D avant travaux",
+  "Suivi de chantier transparent",
+  "Accompagnement à distance",
+];
+
+const stats = [
+  { value: "50+", label: "Projets réalisés" },
+  { value: "6+", label: "Années d’expérience" },
+  { value: "6", label: "Pays d’intervention" },
+  { value: "9", label: "Membres dans l’équipe" },
 ];
 
 export default function Aboutsection() {
   return (
-    <section id="about" className="scroll-mt-28 py-20 sm:py-28">
-      <Container>
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          <Reveal>
-            <SectionHeading
-              badge="À propos"
-              title={
-                <>
-                  Nous imaginons
-                  <span className="text-brand"> les espaces de demain.</span>
-                </>
-              }
-              intro={
-                <>
-                  Créée à Lomé, au Togo, Gikora Architects est une agence fondée à
-                  l’initiative d’Arthur Kofi AWAGA, architecte agréé à l’Ordre
-                  National des Architectes du Togo. Notre approche repose sur une
-                  vision contemporaine de l’architecture : créer des espaces
-                  singuliers, fonctionnels et profondément intégrés à leur
-                  environnement.
-                </>
-              }
-            />
+    <section id="about" className="scroll-mt-0">
+      {/* ENGAGEMENTS — une ligne, juste sous le hero */}
 
-            <div className="mt-10">
-              <ButtonLink href="/team" variant="outline">
-                Découvrir l’équipe
-              </ButtonLink>
-            </div>
-          </Reveal>
+      <div className="border-b border-line">
+        <Container>
+          <ul className="grid gap-x-10 gap-y-3 py-6 text-[15px] sm:grid-cols-2 lg:flex lg:justify-between lg:py-7">
+            {commitments.map((item) => (
+              <li key={item} className="flex items-center gap-3">
+                <span aria-hidden="true" className="h-4 w-px bg-brand" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </div>
 
-          <Reveal delay={0.1} className="relative min-h-[360px] overflow-hidden rounded-[2rem] bg-sand-soft">
+      <Container className="py-24 sm:py-32 lg:py-44">
+        <SectionHead
+          title="Nous imaginons les espaces de demain."
+          intro="Une architecture contemporaine : des lieux singuliers, fonctionnels et profondément intégrés à leur environnement."
+          action={<TextLink href="/team">Découvrir l’équipe</TextLink>}
+        />
+
+        {/* Composition décalée : le bâtiment, puis la personne qui le dessine */}
+
+        <div className="mt-16 grid gap-x-10 gap-y-12 lg:mt-24 lg:grid-cols-12">
+          <RevealImage className="aspect-[4/3] bg-plaster lg:col-span-8 lg:-ml-[clamp(1.25rem,5vw,6rem)] lg:aspect-[16/10.5]">
             <Image
-              src="/images/accueil/projet-4.webp"
-              alt="Projet architectural contemporain conçu par Gikora Architects"
+              src="/images/projets/projet-fa/i2.webp"
+              alt="Projet FA, résidence familiale en triplex — Gikora Architects"
               fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 70vw"
+              className="parallax object-cover"
             />
-            <div className="absolute bottom-4 left-4 rounded-2xl bg-white/95 px-4 py-3 backdrop-blur">
-              <p className="text-[12px] text-taupe">Architecte agréé</p>
-              <p className="text-[15px] text-ink">Ordre National des Architectes du Togo</p>
-            </div>
-          </Reveal>
+          </RevealImage>
+
+          <figure className="w-4/5 justify-self-end lg:col-span-4 lg:mt-40 lg:w-full">
+            <RevealImage delay={0.1} className="aspect-[4/5] bg-plaster">
+              <Image
+                src="/team/dg.png"
+                alt="Arthur Kofi Awaga, architecte fondateur de Gikora Architects"
+                fill
+                sizes="(max-width: 1024px) 80vw, 32vw"
+                className="object-cover object-[50%_15%]"
+              />
+            </RevealImage>
+            <Reveal>
+              <figcaption className="mt-5">
+                <span className="block text-lg font-medium">Arthur Kofi Awaga</span>
+                <span className="mt-1 block text-[15px] leading-6 text-taupe">
+                  Architecte fondateur, agréé à l’Ordre National des Architectes
+                  du Togo
+                </span>
+              </figcaption>
+            </Reveal>
+          </figure>
         </div>
 
-        {/* VALEURS */}
-
-        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {values.map(({ icon: Icon, title, text }, index) => (
-            <Reveal key={title} delay={index * 0.06} className="rounded-[1.75rem] bg-white p-7">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-canvas text-brand">
-                <Icon size={22} strokeWidth={1.4} />
-              </span>
-              <h3 className="mt-6 text-xl tracking-[-0.02em] text-ink">{title}</h3>
-              <p className="mt-3 text-[15px] leading-7 text-taupe">{text}</p>
+        <dl className="mt-20 grid grid-cols-2 gap-x-10 gap-y-12 lg:mt-28 lg:grid-cols-4">
+          {stats.map((stat, index) => (
+            <Reveal
+              key={stat.label}
+              delay={index * 0.07}
+              className="flex flex-col-reverse justify-end gap-4"
+            >
+              <dt className="border-t border-line pt-4 text-[15px] text-taupe">{stat.label}</dt>
+              <dd className="display text-[clamp(3.25rem,7vw,7.5rem)] leading-[0.9]!">{stat.value}</dd>
             </Reveal>
           ))}
-        </div>
+        </dl>
       </Container>
     </section>
   );

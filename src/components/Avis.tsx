@@ -1,7 +1,7 @@
-import { Quote } from "lucide-react";
-
 import Reveal from "@/components/site/Reveal";
-import { Container, SectionHeading } from "@/components/site/ui";
+import WordReveal from "@/components/site/WordReveal";
+import { Container } from "@/components/site/ui";
+import { cn } from "@/lib/utils";
 
 const testimonials = [
   {
@@ -21,44 +21,29 @@ const testimonials = [
   },
 ];
 
+// Trois colonnes décalées en escalier
+const offsets = ["", "lg:mt-20", "lg:mt-40"];
+
 export default function Testimonials() {
   return (
-    <section className="pb-20 sm:pb-28">
+    <section className="py-24 sm:py-32 lg:py-44">
       <Container>
-        <Reveal>
-          <SectionHeading
-            badge="Témoignages"
-            title={
-              <>
-                Ce que disent
-                <span className="text-taupe"> nos clients.</span>
-              </>
-            }
-          />
-        </Reveal>
+        <WordReveal
+          as="h2"
+          text="Ce que disent nos clients."
+          className="display display-lg max-w-[14ch] text-balance"
+        />
 
-        <div className="mt-12 grid gap-3 md:grid-cols-3">
+        <div className="mt-14 grid gap-x-10 gap-y-14 lg:-mt-8 lg:grid-cols-3">
           {testimonials.map((item, index) => (
-            <Reveal
-              key={item.name}
-              delay={index * 0.06}
-              className="flex flex-col justify-between rounded-[2rem] bg-white p-8"
-            >
-              <figure className="flex h-full flex-col justify-between gap-10">
-                <div>
-                  <Quote size={28} strokeWidth={1.2} className="text-brand" />
-                  <blockquote className="mt-6 text-lg leading-8 tracking-[-0.01em] text-ink">
-                    {item.text}
-                  </blockquote>
-                </div>
-                <figcaption className="flex items-center gap-3 border-t border-line pt-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sand text-[15px] text-ink">
-                    {item.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block text-[15px] text-ink">{item.name}</span>
-                    <span className="block text-[13px] text-taupe">{item.project}</span>
-                  </span>
+            <Reveal key={item.name} delay={index * 0.1} className={cn("lg:pt-32", offsets[index])}>
+              <figure className="border-t border-ink pt-6">
+                <blockquote className="text-[clamp(1.2rem,1.5vw,1.6rem)] leading-[1.42] tracking-[-0.015em]">
+                  « {item.text} »
+                </blockquote>
+                <figcaption className="mt-7 text-[15px] leading-6">
+                  <span className="block font-medium">{item.name}</span>
+                  <span className="block text-taupe">{item.project}</span>
                 </figcaption>
               </figure>
             </Reveal>

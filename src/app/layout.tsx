@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-import { Questrial } from "next/font/google";
-import AppClient from "@/components/AppClient";
+import { Mona_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
+import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
-import ScrollToTop from "@/components/ScrollToTop";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { pageMetadata } from "@/lib/seo";
 import { jsonLd, siteConfig } from "@/lib/site";
 
-// Police utilisée par veone.net (Questrial)
-const questrial = Questrial({
-  weight: "400",
+// Variable en graisse et en chasse : étendue pour les titres, normale pour le texte
+const monaSans = Mona_Sans({
   subsets: ["latin"],
-  variable: "--font-questrial",
+  axes: ["wdth"],
+  variable: "--font-mona",
   display: "swap",
 });
 
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f0ea",
+  themeColor: "#eceae6",
   width: "device-width",
   initialScale: 1,
 };
@@ -113,13 +113,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={questrial.variable} suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={monaSans.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
-        {/* Masque le loader avant l'hydratation s'il a déjà été vu dans la session */}
+        {/* Une seule ouverture par session : décidé avant le premier affichage */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(sessionStorage.getItem('gikora-loader-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loader-seen')}catch(e){}",
+              "try{var s=sessionStorage;if(s.getItem('gikora-loader-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loader-seen');s.setItem('gikora-loader-seen','1')}catch(e){}",
           }}
         />
         <script
@@ -127,13 +132,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }}
         />
       </head>
-      <body className={questrial.className}>
-        <AppClient>
-          <Navbar />
-          {children}
-          <Footer />
-          <ScrollToTop />
-        </AppClient>
+      <body>
+        <Loader />
+        <Navbar />
+        {children}
+        <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

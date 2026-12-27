@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 
-import Reveal from "@/components/site/Reveal";
-import { Badge, Container } from "@/components/site/ui";
+import Reveal, { RevealImage } from "@/components/site/Reveal";
+import { Container } from "@/components/site/ui";
 import { clamp, useScrub, type Scrub } from "@/components/site/useScrub";
-import { cn } from "@/lib/utils";
 
 const statement = {
   before:
@@ -16,16 +16,16 @@ const statement = {
 
 const words = (text: string) => text.split(" ");
 
-/* Réglages de la section « chatbot » de Reinvent Labs : les mots passent
-   un à un de 12 % à 100 % d'opacité, puis le surligneur passe. */
+/* Les mots passent un à un de 12 % à 100 % d'opacité, puis le trait
+   vient souligner l'idée centrale. */
 const DIM = 0.12;
 const WORD = 0.5; // durée d'apparition d'un mot
 const STAGGER = 0.05; // décalage entre deux mots
-const MARKER = 0.6; // durée du surlignage
+const MARKER = 0.6; // durée du soulignement
 const SMOOTHING = 0.15; // retard (s) de l'animation sur le défilement
 
 /* =========================================================
-   TEXTE QUI S'ALLUME AU DÉFILEMENT (façon Reinvent Labs)
+   TEXTE QUI S'ALLUME AU DÉFILEMENT
 ========================================================== */
 
 function statementReveal(section: HTMLElement): Scrub | null {
@@ -34,7 +34,7 @@ function statementReveal(section: HTMLElement): Scrub | null {
 
   const wordEls = Array.from(text.querySelectorAll<HTMLElement>("[data-word]"));
   const marks = Array.from(text.querySelectorAll<HTMLElement>("[data-marker]"));
-  // Le surligneur avance à vitesse constante : chaque mot en reçoit une
+  // Le trait avance à vitesse constante : chaque mot en reçoit une
   // part proportionnelle à sa longueur.
   const lengths = marks.map((el) => el.textContent?.length ?? 1);
   const total = lengths.reduce((sum, length) => sum + length, 0);
@@ -42,8 +42,8 @@ function statementReveal(section: HTMLElement): Scrub | null {
   const duration = markStart + MARKER;
 
   return {
-    // Du haut du texte à 90 % de l'écran jusqu'à son bas à 70 % : plus long
-    // que celui de Reinvent, il doit finir de s'allumer en restant entier à l'écran.
+    // Du haut du texte à 90 % de l'écran jusqu'à son bas à 70 % : il finit
+    // de s'allumer en restant entier à l'écran.
     target() {
       const rect = text.getBoundingClientRect();
       const viewport = window.innerHeight;
@@ -80,13 +80,11 @@ export default function Philosophy() {
   const marked = words(statement.mark);
 
   return (
-    <section id="philosophy" ref={sectionRef} className="pb-20 sm:pb-28">
+    <section id="philosophy" ref={sectionRef} className="pt-28 sm:pt-36 lg:pt-52">
       <Container>
-        <Badge>Notre philosophie</Badge>
-
         <p
           data-statement
-          className="mt-8 max-w-[78rem] text-[clamp(2.1rem,4.6vw,4.6rem)] leading-[1.06] tracking-[-0.035em] text-ink"
+          className="display max-w-[88rem] text-[clamp(1.85rem,4.3vw,5.1rem)] leading-[1.12]!"
         >
           {words(statement.before).map((word, index) => (
             <span key={`avant-${index}`} data-word>
@@ -98,11 +96,7 @@ export default function Philosophy() {
               key={`cle-${index}`}
               data-word
               data-marker
-              className={cn(
-                "bg-[linear-gradient(var(--color-sand),var(--color-sand))] bg-no-repeat [background-position:0_60%] [background-size:var(--mark,100%)_82%]",
-                index === 0 && "-ml-[0.12em] rounded-l-[0.2em] pl-[0.12em]",
-                index === marked.length - 1 && "-mr-[0.12em] rounded-r-[0.2em] pr-[0.12em]"
-              )}
+              className="bg-[linear-gradient(var(--color-brand),var(--color-brand))] bg-no-repeat pb-[0.06em] [background-position:0_100%] [background-size:var(--mark,100%)_0.045em]"
             >
               {index < marked.length - 1 ? `${word} ` : word}
             </span>
@@ -113,13 +107,27 @@ export default function Philosophy() {
             </span>
           ))}
         </p>
+      </Container>
 
-        <Reveal className="mt-14 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <blockquote className="max-w-2xl text-base leading-7 text-taupe sm:text-lg">
+      <RevealImage className="mt-20 h-[72svh] bg-plaster sm:mt-28 lg:h-[94svh]">
+        <Image
+          src="/images/projets/duplex-akp/1.webp"
+          alt="Séjour à double hauteur du Duplex AKP — Gikora Architects"
+          fill
+          sizes="100vw"
+          className="parallax object-cover object-[50%_40%]"
+        />
+      </RevealImage>
+
+      <Container>
+        <Reveal className="grid gap-x-10 gap-y-3 py-8 sm:py-10 lg:grid-cols-12">
+          <blockquote className="lede max-w-2xl text-taupe lg:col-span-6">
             « Chaque ligne tracée doit avoir un sens. Chaque lumière doit
             raconter quelque chose. Chaque espace doit respirer. »
           </blockquote>
-          <p className="shrink-0 text-[14px] text-ink">— Gikora Architects</p>
+          <p className="text-[15px] lg:col-span-4 lg:col-start-9">
+            Duplex AKP, le séjour à double hauteur
+          </p>
         </Reveal>
       </Container>
     </section>
