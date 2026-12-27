@@ -117,8 +117,9 @@ export default function Hero() {
                 fill
                 preload={key !== "model"}
                 loading={key === "model" ? "eager" : undefined}
-                // Portrait : 1920 px suffisent, même sur un écran très dense
-                sizes="(max-aspect-ratio: 4/5) 72svh, 112vw"
+                // Portrait : 1920 px suffisent, même sur un écran très dense.
+                // vh et non svh, mal évalué au préchargement (double téléchargement)
+                sizes="(max-aspect-ratio: 4/5) 72vh, 112vw"
                 className="object-cover"
               />
             </div>

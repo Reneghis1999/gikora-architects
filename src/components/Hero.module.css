@@ -16,6 +16,7 @@
   --b: 0;
   --m: 0px;
   --scale: 1;
+  --header: 68px;
 
   /* Image calée en bas à droite : le titre garde le ciel et la gauche */
   --h: min(100svh, 65.4vw);
@@ -33,6 +34,12 @@
 
   animation: intro 1.5s var(--ease-line) var(--start) backwards;
   --start: 1s;
+}
+
+@media (min-width: 1024px) {
+  .stage {
+    --header: 76px;
+  }
 }
 
 :global(.loader-seen) .stage {
@@ -107,7 +114,8 @@
 .line::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
+  /* Part du filet de la navbar pour ne pas barrer ses liens */
+  inset: calc(var(--header) * (1 - var(--a))) auto 0 0;
   width: 1px;
   background: var(--color-brand);
 }
@@ -122,7 +130,7 @@
 
 .label {
   position: absolute;
-  top: calc(68px + 0.85rem);
+  top: calc(var(--header) + 0.85rem);
   font-size: 13px;
   line-height: 1;
   color: var(--color-ink);

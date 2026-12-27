@@ -13,7 +13,7 @@ export default function CallToAction({
   label?: string;
 }) {
   return (
-    <section className="grid-paper border-t border-line py-28 sm:py-36 lg:py-48">
+    <section className="grid-paper border-t border-line py-28 sm:py-36 lg:py-40">
       <Container>
         <WordReveal
           as="h2"

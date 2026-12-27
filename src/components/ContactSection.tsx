@@ -42,7 +42,7 @@ export function ContactDetails() {
 
 export default function ContactSection() {
   return (
-    <section id="contact" data-hide-whatsapp className="bg-brand py-24 text-white sm:py-32 lg:py-40">
+    <section id="contact" data-hide-whatsapp className="bg-brand py-24 text-white sm:py-32 lg:py-36">
       <Container>
         <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12">
           <div className="flex flex-col justify-between gap-12 lg:col-span-6">

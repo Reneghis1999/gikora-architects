@@ -67,8 +67,8 @@ export default function Footer() {
 
         <div className="@container mt-16 md:mt-24">
           <WordReveal
-            text="Gikora"
-            className="display -ml-[0.05em] whitespace-nowrap text-[length:29cqw] leading-[0.86]!"
+            text="Gikora Architects"
+            className="display -ml-[0.05em] text-[length:20.9cqw] leading-[0.98]! md:whitespace-nowrap md:text-[length:12.55cqw]"
           />
         </div>
 

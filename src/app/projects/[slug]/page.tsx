@@ -1,9 +1,9 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import Photo from "@/components/site/Photo";
 import Reveal, { RevealImage } from "@/components/site/Reveal";
 import WordReveal from "@/components/site/WordReveal";
 import { ArrowSlide, ButtonLink, Container } from "@/components/site/ui";
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <ViewTransition name={`projet-${project.slug}`} share="projet" default="none">
           <div className="relative aspect-[4/3] w-full overflow-hidden bg-plaster sm:aspect-[16/9] lg:aspect-auto lg:h-[92svh]">
-            <Image
+            <Photo
               src={cover.src}
               alt={projectAlt(project)}
               fill
@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* INTENTION */}
 
-      <Container className="py-20 sm:py-28 lg:py-40">
+      <Container className="py-20 sm:py-28 lg:py-36">
         <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-8">
             <p className="display display-md leading-[1.18]! text-pretty">{project.intention}</p>
@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: Props) {
             className="block lg:col-span-5"
           >
             <RevealImage className="aspect-[16/10] bg-line">
-              <Image
+              <Photo
                 src={next.images[0].src}
                 alt=""
                 fill
@@ -162,7 +162,9 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className="bg-brand text-white">
         <Container className="flex flex-col gap-8 py-14 sm:flex-row sm:items-center sm:justify-between lg:py-20">
-          <p className="display display-md max-w-xl">Un projet de cette nature ? Parlons-en.</p>
+          <p className="display display-md max-w-xl text-balance">
+            Un projet de cette nature&nbsp;? <span className="whitespace-nowrap">Parlons-en.</span>
+          </p>
           <ButtonLink href="/contact" variant="light">
             Démarrer un projet
           </ButtonLink>

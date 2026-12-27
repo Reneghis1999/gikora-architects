@@ -24,7 +24,7 @@ cp .env.example .env.local   # puis remplir les variables
 npm run dev                  # http://localhost:3000
 ```
 
-Autres commandes : `npm run build`, `npm start`, `npm run lint`.
+Autres commandes : `npm run build`, `npm start`, `npm run lint`, `npm run apercus` (aperçus flous des photos).
 
 ## Pages
 
@@ -97,6 +97,13 @@ En cas d’échec d’envoi, le visiteur voit un message l’invitant à écrire
 ### Ajouter un projet
 
 Tout se passe dans `src/lib/projects.ts` : ajouter une entrée (textes, images et leurs dimensions). La fiche, les filtres, le sitemap et les métadonnées suivent automatiquement. Pour la mettre en avant sur l’accueil, ajouter son `slug` à `featuredSlugs`.
+
+### Photos
+
+- Toutes passent par `src/components/site/Photo.tsx` : un aperçu flou occupe le cadre pendant le chargement. Après avoir ajouté des images, lancer `npm run apercus`.
+- `ImagePreloader` les charge deux écrans à l’avance ; `data-gallery` regroupe celles qui doivent être prêtes ensemble.
+- `RevealImage` ne masque jamais une photo : elle est visible en gris clair, puis le trait lui rend ses couleurs.
+- Pour remplacer une photo, lui donner un **nouveau nom de fichier** : les versions optimisées restent en cache 7 jours.
 
 Version précédente du design conservée sur la branche `sauvegarde/avant-refonte-design`.
 

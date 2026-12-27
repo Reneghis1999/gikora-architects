@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 
+import Photo from "@/components/site/Photo";
 import Reveal from "@/components/site/Reveal";
 import { ButtonLink, Container, SectionHead } from "@/components/site/ui";
 import { cn } from "@/lib/utils";
@@ -66,7 +66,7 @@ export default function Services() {
   };
 
   return (
-    <section id="services" className="bg-deep py-24 text-white sm:py-32 lg:py-40">
+    <section id="services" data-gallery className="bg-deep py-24 text-white sm:py-32 lg:py-36">
       <Container>
         <SectionHead
           tone="light"
@@ -141,7 +141,7 @@ export default function Services() {
                         </ul>
 
                         <div className="relative aspect-[4/3] overflow-hidden sm:col-span-2 lg:hidden">
-                          <Image
+                          <Photo
                             src={service.image}
                             alt={service.alt}
                             fill
@@ -174,7 +174,7 @@ export default function Services() {
                         : "invisible"
                   )}
                 >
-                  <Image
+                  <Photo
                     src={service.image}
                     alt={service.alt}
                     fill

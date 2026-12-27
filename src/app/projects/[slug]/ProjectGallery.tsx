@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
+import Photo from "@/components/site/Photo";
 import { RevealImage } from "@/components/site/Reveal";
 import { Container } from "@/components/site/ui";
 import { projectAlt, type Project, type ProjectImage } from "@/lib/projects";
@@ -64,7 +64,7 @@ export default function ProjectGallery({ project }: { project: Project }) {
                   >
                     <div style={{ aspectRatio: `${image.width} / ${image.height}` }}>
                       <RevealImage className="h-full w-full bg-plaster">
-                        <Image
+                        <Photo
                           src={image.src}
                           alt={projectAlt(project, image.index + 1)}
                           fill

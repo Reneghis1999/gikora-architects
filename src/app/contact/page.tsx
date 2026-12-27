@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 import ContactForm from "@/components/ContactForm";
 import { ContactDetails } from "@/components/ContactSection";
-import Reveal from "@/components/site/Reveal";
+import Photo from "@/components/site/Photo";
+import Reveal, { RevealImage } from "@/components/site/Reveal";
 import WordReveal from "@/components/site/WordReveal";
 import { Container, PageHero } from "@/components/site/ui";
 import { pageMetadata } from "@/lib/seo";
@@ -45,9 +46,9 @@ export default function ContactPage() {
 
       {/* COORDONNÉES + FORMULAIRE */}
 
-      <section data-hide-whatsapp className="pb-24 pt-6 sm:pb-32 lg:pb-44 lg:pt-12">
+      <section data-hide-whatsapp className="pb-24 pt-6 sm:pb-32 lg:pb-36 lg:pt-12">
         <Container>
-          <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12">
+          <div className="grid gap-x-10 gap-y-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-14">
             <Reveal className="lg:col-span-5">
               <ContactDetails />
               <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-taupe">
@@ -66,7 +67,7 @@ export default function ContactPage() {
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+            <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7 lg:row-span-2">
               <div className="bg-plaster px-6 py-10 sm:px-12 sm:py-14 xl:px-16 xl:py-16">
                 <h2 className="display display-md text-balance">Décrivez-le en quelques lignes.</h2>
                 <p className="mb-10 mt-4 max-w-lg text-base leading-7 text-taupe">
@@ -77,6 +78,17 @@ export default function ContactPage() {
                 <ContactForm idPrefix="contact-page" />
               </div>
             </Reveal>
+
+            {/* L’équipe, sous les coordonnées */}
+            <RevealImage className="aspect-[5/4] bg-plaster lg:col-span-5 lg:row-start-2 lg:aspect-auto lg:min-h-80">
+              <Photo
+                src="/team/3.jpg"
+                alt="Trois membres de l’équipe Gikora Architects"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover object-[50%_20%]"
+              />
+            </RevealImage>
           </div>
 
           <ul className="mt-20 grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:mt-32">

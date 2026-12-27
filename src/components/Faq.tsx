@@ -52,7 +52,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 export default function FAQ() {
   return (
-    <section className="pb-24 sm:pb-32 lg:pb-44">
+    <section className="pb-24 sm:pb-32 lg:pb-36">
       <Container>
         <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

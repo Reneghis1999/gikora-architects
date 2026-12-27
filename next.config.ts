@@ -50,6 +50,9 @@ const nextConfig: NextConfig = {
 
   images: {
     formats: ["image/avif", "image/webp"],
+    // 7 jours : les visiteurs reçoivent une version déjà prête.
+    // Pour remplacer une photo, lui donner un nouveau nom de fichier.
+    minimumCacheTTL: 604800,
   },
 
   async headers() {

@@ -188,7 +188,7 @@ export function PageHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="pb-12 pt-36 sm:pb-16 sm:pt-44 lg:pt-52">
+    <section className="pb-12 pt-36 sm:pb-16 sm:pt-44 lg:pt-44">
       <Container>
         <div className="grid gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-end">
           <WordReveal

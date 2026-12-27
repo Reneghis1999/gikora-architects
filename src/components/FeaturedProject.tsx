@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 
 import ProjectImage from "@/components/site/ProjectImage";
@@ -117,25 +117,6 @@ export default function FeaturedProjects() {
   const sectionRef = useRef<HTMLElement>(null);
   useScrub(sectionRef, RAIL_QUERY, SMOOTHING, gallery);
 
-  // Les planches hors champ sont masquées par la section : le chargement
-  // différé du navigateur ne les verrait qu'au moment où elles entrent.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !window.matchMedia(RAIL_QUERY).matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        for (const image of section.querySelectorAll<HTMLImageElement>("img[alt]:not([alt=''])"))
-          image.loading = "eager";
-        observer.disconnect();
-      },
-      { rootMargin: "100% 0px" }
-    );
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
   const goTo = (element: HTMLElement) => {
     const section = sectionRef.current;
     if (!section || !window.matchMedia(RAIL_QUERY).matches) return;
@@ -151,6 +132,7 @@ export default function FeaturedProjects() {
     <section
       ref={sectionRef}
       id="realisations"
+      data-gallery
       style={{ "--travel": `${TRAVEL}vw` } as React.CSSProperties}
       className="bg-plaster py-24 sm:py-32 rail:h-[calc(100svh+var(--travel))] rail:py-0"
     >

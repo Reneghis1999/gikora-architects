@@ -9,14 +9,15 @@ import { ArrowSlide, ButtonLink, LogoLockup } from "@/components/site/ui";
 import { cn } from "@/lib/utils";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 
+// Le logo ramène à l'accueil, le bouton mène au contact
 const navLinks = [
-  { label: "Accueil", href: "/" },
   { label: "Projets", href: "/projects" },
   { label: "Services", href: "/#services" },
   { label: "Équipe", href: "/team" },
   { label: "Diaspora", href: "/diaspora" },
-  { label: "Contact", href: "/contact" },
 ];
+
+const mobileLinks = [...navLinks, { label: "Contact", href: "/contact" }];
 
 const socials = [
   { label: "WhatsApp", href: whatsappUrl(), icon: FaWhatsapp },
@@ -89,8 +90,7 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href);
+  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
     <>
@@ -115,7 +115,7 @@ export default function Navbar() {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-[clamp(1.25rem,2.4vw,2.75rem)] text-[15px]">
+            <ul className="flex items-center gap-[clamp(2rem,3.4vw,3.75rem)] text-[15px]">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -130,17 +130,14 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          <div className="hidden items-center justify-end gap-7 lg:flex">
-            <a
-              href={`tel:${siteConfig.phoneE164}`}
-              className="trace hidden whitespace-nowrap py-2 text-[15px] tabular-nums min-[1400px]:block"
-            >
-              {siteConfig.phoneDisplay}
-            </a>
-            <ButtonLink href="/contact" className="h-11 whitespace-nowrap px-5 text-[14px]">
-              Démarrer un projet
-            </ButtonLink>
-          </div>
+          <ButtonLink
+            href="/contact"
+            variant="secondary"
+            aria-current={isActive("/contact") ? "page" : undefined}
+            className="hidden h-11 whitespace-nowrap px-5 text-[15px] lg:inline-flex lg:justify-self-end"
+          >
+            Nous contacter
+          </ButtonLink>
 
           {/* Deux traits qui se croisent */}
           <button
@@ -187,7 +184,7 @@ export default function Navbar() {
       >
         <nav aria-label="Navigation mobile" className="flex-1">
           <ul>
-            {navLinks.map((link, index) => (
+            {mobileLinks.map((link, index) => (
               <li key={link.href} className="border-b border-ink/12">
                 <Link
                   href={link.href}
@@ -213,35 +210,21 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <div className="mt-8">
-          <ButtonLink href="/contact" onClick={() => setOpen(false)} className="w-full">
-            Démarrer un projet
-          </ButtonLink>
-
-          <div className="mt-5 flex items-center justify-between">
-            <a
-              href={`tel:${siteConfig.phoneE164}`}
-              className="py-3 text-[17px] font-medium tabular-nums"
-            >
-              {siteConfig.phoneDisplay}
-            </a>
-            <ul className="-mr-3 flex">
-              {socials.map(({ label, href, icon: Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex size-11 items-center justify-center"
-                  >
-                    <Icon size={19} />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <ul className="mt-8 flex justify-between text-[15px]">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center gap-2.5"
+              >
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </>
   );

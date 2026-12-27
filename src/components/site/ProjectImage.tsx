@@ -1,6 +1,6 @@
 import { ViewTransition } from "react";
-import Image from "next/image";
 
+import Photo from "@/components/site/Photo";
 import { projectAlt, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ export default function ProjectImage({
     <>
       <ViewTransition name={`projet-${project.slug}`} share="projet" default="none">
         <span className="absolute inset-0 block overflow-hidden">
-          <Image
+          <Photo
             src={cover.src}
             alt={projectAlt(project)}
             fill
@@ -40,9 +40,17 @@ export default function ProjectImage({
         // Absent sur écran tactile : la deuxième vue n'y est jamais téléchargée
         <span
           aria-hidden="true"
+          data-on-hover
           className="absolute inset-0 hidden overflow-hidden [clip-path:inset(0_100%_0_0)] transition-[clip-path] duration-900 ease-line group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] motion-reduce:transition-none [@media(hover:hover)]:block"
         >
-          <Image src={second.src} alt="" fill sizes={sizes} className="object-cover" />
+          <Photo
+            src={second.src}
+            alt=""
+            fill
+            fetchPriority="low"
+            sizes={sizes}
+            className="object-cover"
+          />
         </span>
       )}
       {second && (

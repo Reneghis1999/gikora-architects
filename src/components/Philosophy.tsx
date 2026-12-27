@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 
+import Photo from "@/components/site/Photo";
 import Reveal, { RevealImage } from "@/components/site/Reveal";
 import { Container } from "@/components/site/ui";
 import { clamp, useScrub, type Scrub } from "@/components/site/useScrub";
@@ -80,7 +80,7 @@ export default function Philosophy() {
   const marked = words(statement.mark);
 
   return (
-    <section id="philosophy" ref={sectionRef} className="pt-28 sm:pt-36 lg:pt-52">
+    <section id="philosophy" ref={sectionRef} className="pt-28 sm:pt-36 lg:pt-40">
       <Container>
         <p
           data-statement
@@ -110,12 +110,12 @@ export default function Philosophy() {
       </Container>
 
       <RevealImage className="mt-20 h-[72svh] bg-plaster sm:mt-28 lg:h-[94svh]">
-        <Image
-          src="/images/projets/duplex-akp/1.webp"
-          alt="Séjour à double hauteur du Duplex AKP — Gikora Architects"
+        <Photo
+          src="/images/projets/f-e-appartement/3.webp"
+          alt="Séjour du projet F-E Appartement — Gikora Architects"
           fill
           sizes="100vw"
-          className="parallax object-cover object-[50%_40%]"
+          className="parallax object-cover object-[50%_55%]"
         />
       </RevealImage>
 
@@ -126,7 +126,7 @@ export default function Philosophy() {
             raconter quelque chose. Chaque espace doit respirer. »
           </blockquote>
           <p className="text-[15px] lg:col-span-4 lg:col-start-9">
-            Duplex AKP, le séjour à double hauteur
+            F-E Appartement, le séjour
           </p>
         </Reveal>
       </Container>

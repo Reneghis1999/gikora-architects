@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import DiasporaForm from "./DiasporaForm";
 import { FaqList } from "@/components/Faq";
+import Photo from "@/components/site/Photo";
 import Reveal, { RevealImage } from "@/components/site/Reveal";
 import WordReveal from "@/components/site/WordReveal";
 import { ButtonLink, Container, PageHero, SectionHead } from "@/components/site/ui";
@@ -117,7 +117,7 @@ export default function DiasporaPage() {
       </PageHero>
 
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-plaster sm:aspect-[16/9] lg:aspect-auto lg:h-[88svh]">
-        <Image
+        <Photo
           src="/images/projets/projet-abt/rt-2-photo.webp"
           alt="Villa contemporaine conçue par Gikora Architects au Togo"
           fill
@@ -142,7 +142,7 @@ export default function DiasporaPage() {
 
       {/* SERVICES */}
 
-      <section className="py-24 sm:py-32 lg:py-44">
+      <section className="py-24 sm:py-32 lg:py-36">
         <Container>
           <SectionHead
             title="Vos intérêts, sur place."
@@ -183,12 +183,12 @@ export default function DiasporaPage() {
             </ol>
           </div>
           <RevealImage className="aspect-[4/3] lg:col-span-5 lg:aspect-auto lg:h-full">
-            <Image
-              src="/images/projets/projet-abt/rt-6-photo.webp"
+            <Photo
+              src="/images/projets/immeuble-etn/2.webp"
               alt=""
               fill
               sizes="(max-width: 1024px) 100vw, 75vw"
-              className="object-cover object-[16%_50%]"
+              className="object-cover object-[47%_50%]"
             />
           </RevealImage>
         </div>
@@ -196,7 +196,7 @@ export default function DiasporaPage() {
 
       {/* FAQ */}
 
-      <section className="py-24 sm:py-32 lg:py-44">
+      <section className="py-24 sm:py-32 lg:py-36">
         <Container>
           <div className="grid gap-x-10 gap-y-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -218,7 +218,7 @@ export default function DiasporaPage() {
       <section
         id="contact-diaspora"
         data-hide-whatsapp
-        className="scroll-mt-16 bg-brand py-24 text-white sm:py-32 lg:py-40"
+        className="scroll-mt-16 bg-brand py-24 text-white sm:py-32 lg:py-36"
       >
         <Container>
           <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">

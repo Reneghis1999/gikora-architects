@@ -87,7 +87,7 @@ export default function ProjectsClient() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="grid gap-x-6 gap-y-14 pb-28 pt-10 sm:gap-y-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24 lg:pb-44 lg:pt-14"
+            className="grid gap-x-6 gap-y-14 pb-28 pt-10 sm:gap-y-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24 lg:pb-36 lg:pt-14"
           >
             {visible.map((project, index) => {
               const columns = span(index, visible.length);
@@ -95,9 +95,9 @@ export default function ProjectsClient() {
               return (
                 <motion.li
                   key={project.slug}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+                  initial={{ y: 40 }}
+                  whileInView={{ y: 0 }}
+                  viewport={{ once: true }}
                   transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
                   className={spans[columns]}
                 >

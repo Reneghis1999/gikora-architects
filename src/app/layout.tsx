@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import Loader from "@/components/Loader";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ImagePreloader from "@/components/site/ImagePreloader";
 import { pageMetadata } from "@/lib/seo";
 import { jsonLd, siteConfig } from "@/lib/site";
 
@@ -138,6 +139,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <WhatsAppButton />
+        <ImagePreloader />
       </body>
     </html>
   );

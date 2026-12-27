@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
+import Photo from "@/components/site/Photo";
 import Reveal, { RevealImage } from "@/components/site/Reveal";
 import CallToAction from "@/components/site/CallToAction";
 import { Container, PageHero } from "@/components/site/ui";
@@ -54,36 +54,35 @@ export default function TeamPage() {
         intro="Architectes, ingénieurs et professionnels de la construction, réunis à Lomé autour d’une même exigence."
       />
 
-      <div className="relative aspect-[5/4] w-full overflow-hidden bg-plaster sm:aspect-[16/10] lg:aspect-auto lg:h-[92svh]">
-        <Image
-          src="/team/gikorateam.jpg"
-          alt="L’équipe de Gikora Architects réunie à Lomé"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[50%_18%]"
-        />
-      </div>
+      {/* L'ÉQUIPE AU COMPLET, ET CE QUI LA RÉUNIT */}
 
-      {/* INTENTION */}
-
-      <Container className="py-24 sm:py-32 lg:py-44">
-        <Reveal className="lg:ml-[33.33%]">
-          <p className="display display-md leading-[1.2]! text-pretty">
+      <section className="grid pb-24 sm:pb-32 lg:grid-cols-12 lg:gap-x-10 lg:pb-36">
+        <div className="relative aspect-square overflow-hidden bg-plaster sm:aspect-[5/4] lg:col-span-8 lg:aspect-[4/3] 2xl:aspect-[3/2]">
+          <Photo
+            src="/team/gikorateam.jpg"
+            alt="L’équipe de Gikora Architects réunie à Lomé"
+            fill
+            preload
+            sizes="(max-width: 1024px) 100vw, 67vw"
+            className="object-cover object-[50%_28%]"
+          />
+        </div>
+        <Reveal className="px-[clamp(1.25rem,5vw,6rem)] pt-12 lg:col-span-4 lg:self-end lg:pl-0 lg:pt-0">
+          <p className="text-[clamp(1.3rem,1.75vw,2rem)] leading-[1.38] tracking-[-0.02em] text-pretty">
             Imaginer des espaces justes, durables et profondément ancrés dans
             leur contexte : chaque projet est suivi par une équipe
             pluridisciplinaire, de la conception jusqu’au contrôle des travaux
             sur le chantier.
           </p>
         </Reveal>
-      </Container>
+      </section>
 
       {/* FONDATEUR */}
 
       <section className="bg-plaster">
         <div className="grid lg:grid-cols-12">
           <RevealImage className="aspect-[4/5] sm:aspect-[5/4] lg:col-span-6 lg:aspect-auto lg:h-[100svh]">
-            <Image
+            <Photo
               src={founder.image}
               alt={`${founder.name}, ${founder.role} — Gikora Architects`}
               fill
@@ -103,12 +102,12 @@ export default function TeamPage() {
 
       {/* MEMBRES */}
 
-      <Container className="py-24 sm:py-32 lg:py-44">
+      <Container className="py-24 sm:py-32 lg:py-36">
         <ul className="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
           {team.map((member, index) => (
             <li key={member.name} className={cn(index % 2 === 1 && "mt-12 lg:mt-24")}>
               <RevealImage delay={index * 0.08} className="aspect-[4/5] bg-plaster">
-                <Image
+                <Photo
                   src={member.image}
                   alt={`${member.name}, ${member.role} — Gikora Architects`}
                   fill

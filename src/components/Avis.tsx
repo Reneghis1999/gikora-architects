@@ -1,7 +1,7 @@
-import Reveal from "@/components/site/Reveal";
+import Photo from "@/components/site/Photo";
+import Reveal, { RevealImage } from "@/components/site/Reveal";
 import WordReveal from "@/components/site/WordReveal";
 import { Container } from "@/components/site/ui";
-import { cn } from "@/lib/utils";
 
 const testimonials = [
   {
@@ -21,33 +21,46 @@ const testimonials = [
   },
 ];
 
-// Trois colonnes décalées en escalier
-const offsets = ["", "lg:mt-20", "lg:mt-40"];
-
 export default function Testimonials() {
   return (
-    <section className="py-24 sm:py-32 lg:py-44">
+    <section className="py-24 sm:py-32 lg:py-36">
       <Container>
-        <WordReveal
-          as="h2"
-          text="Ce que disent nos clients."
-          className="display display-lg max-w-[14ch] text-balance"
-        />
+        <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">
+          <RevealImage className="aspect-[4/5] bg-plaster max-lg:order-last lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[36rem]">
+            <Photo
+              src="/images/projets/villa-oasis-a-i/bureau.webp"
+              alt="Bureau en bois sombre de la Villa Oasis — Gikora Architects"
+              fill
+              sizes="(max-width: 1024px) 100vw, 55vw"
+              className="object-cover object-[52%_50%]"
+            />
+          </RevealImage>
 
-        <div className="mt-14 grid gap-x-10 gap-y-14 lg:-mt-8 lg:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <Reveal key={item.name} delay={index * 0.1} className={cn("lg:pt-32", offsets[index])}>
-              <figure className="border-t border-ink pt-6">
-                <blockquote className="text-[clamp(1.2rem,1.5vw,1.6rem)] leading-[1.42] tracking-[-0.015em]">
-                  « {item.text} »
-                </blockquote>
-                <figcaption className="mt-7 text-[15px] leading-6">
-                  <span className="block font-medium">{item.name}</span>
-                  <span className="block text-taupe">{item.project}</span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+          <div className="lg:col-span-6 lg:col-start-7">
+            <WordReveal
+              as="h2"
+              text="Ce que disent nos clients."
+              className="display display-lg max-w-[14ch] text-balance"
+            />
+
+            <ul className="mt-12 lg:mt-16">
+              {testimonials.map((item) => (
+                <li key={item.name} className="border-t border-line py-8 last:pb-0">
+                  <Reveal>
+                    <figure>
+                      <blockquote className="text-[clamp(1.2rem,1.5vw,1.6rem)] leading-[1.42] tracking-[-0.015em]">
+                        « {item.text} »
+                      </blockquote>
+                      <figcaption className="mt-5 flex flex-wrap gap-x-3 text-[15px] leading-6">
+                        <span className="font-medium">{item.name}</span>
+                        <span className="text-taupe">{item.project}</span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Container>
     </section>

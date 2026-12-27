@@ -33,8 +33,9 @@ export default function Reveal({
 }
 
 /**
- * Image dévoilée par le trait : une ligne brune la traverse de gauche
- * à droite pendant que l'image se pose à son échelle définitive.
+ * Image traversée par le trait : d'abord une épreuve pâle, sans couleur,
+ * puis la ligne brune passe de gauche à droite et rend ses teintes à la
+ * photo. L'image est visible dès le départ, même si l'animation tarde.
  * Le cadre doit fixer ses propres dimensions (aspect-ratio ou hauteur).
  */
 export function RevealImage({
@@ -46,39 +47,37 @@ export function RevealImage({
   className?: string;
   delay?: number;
 }) {
-  const viewport = { once: true, margin: "0px 0px -12% 0px" } as const;
-
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        className={cn("relative overflow-hidden", className)}
+        className={cn("relative isolate overflow-hidden", className)}
         initial="hidden"
         whileInView="shown"
-        viewport={viewport}
+        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       >
         <motion.div
-          className="absolute inset-0 overflow-hidden"
-          variants={{
-            hidden: { clipPath: "inset(0% 100% 0% 0%)" },
-            shown: { clipPath: "inset(0% 0% 0% 0%)" },
-          }}
-          transition={{ duration: 1.25, delay, ease: line }}
+          className="absolute inset-0"
+          variants={{ hidden: { scale: 1.08 }, shown: { scale: 1 } }}
+          transition={{ duration: 1.7, delay, ease: settle }}
         >
-          <motion.div
-            className="absolute inset-0"
-            variants={{ hidden: { scale: 1.12 }, shown: { scale: 1 } }}
-            transition={{ duration: 1.7, delay, ease: settle }}
-          >
-            {children}
-          </motion.div>
+          {children}
         </motion.div>
         <motion.span
           aria-hidden="true"
-          className="absolute inset-y-0 w-px bg-brand"
+          className="pointer-events-none absolute inset-0 bg-plaster/45 backdrop-grayscale motion-reduce:hidden"
           variants={{
-            hidden: { left: "0%", opacity: 1 },
-            shown: { left: "100%", opacity: 1 },
+            hidden: { clipPath: "inset(0% 0% 0% 0%)" },
+            shown: {
+              clipPath: "inset(0% 0% 0% 100%)",
+              transitionEnd: { display: "none" },
+            },
           }}
+          transition={{ duration: 1.25, delay, ease: line }}
+        />
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 w-px bg-brand motion-reduce:hidden"
+          variants={{ hidden: { left: "0%" }, shown: { left: "100%" } }}
           transition={{ duration: 1.25, delay, ease: line }}
         />
       </motion.div>
