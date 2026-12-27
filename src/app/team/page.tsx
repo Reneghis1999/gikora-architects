@@ -128,7 +128,7 @@ export default function TeamPage() {
 
       <CallToAction
         title="Rencontrons-nous."
-        text="Un projet de construction, de rénovation ou d’aménagement ? Parlons-en avec l’équipe."
+        text="Un projet de construction, de rénovation ou d’aménagement&nbsp;? Parlons-en avec l’équipe."
         label="Parler de votre projet"
       />
     </main>

@@ -41,7 +41,7 @@ export default function ContactPage() {
     <main>
       <PageHero
         title="Parlons de votre projet."
-        intro="Une idée, un projet de construction ou simplement une première réflexion ? Échangeons ensemble et donnons forme à votre vision."
+        intro="Une idée, un projet de construction ou simplement une première réflexion&nbsp;? Échangeons ensemble et donnons forme à votre vision."
       />
 
       {/* COORDONNÉES + FORMULAIRE */}
@@ -59,7 +59,7 @@ export default function ContactPage() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="trace text-ink"
+                    className="tap trace text-ink"
                   >
                     {label}
                   </a>

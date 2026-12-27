@@ -139,13 +139,13 @@ export default function FeaturedProjects() {
       <div className="overflow-x-clip rail:sticky rail:top-0 rail:flex rail:h-svh rail:flex-col">
         <div
           data-track
-          className="flex flex-col gap-20 px-[clamp(1.25rem,5vw,6rem)] sm:gap-28 rail:min-h-0 rail:w-max rail:flex-1 rail:flex-row rail:gap-[5vw] rail:px-[5vw] rail:pb-[4svh] rail:pt-[9svh] rail:will-change-transform"
+          className="flex flex-col gap-16 px-[clamp(1.25rem,5vw,6rem)] sm:grid sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 rail:flex rail:min-h-0 rail:w-max rail:flex-1 rail:flex-row rail:gap-[5vw] rail:px-[5vw] rail:pb-[4svh] rail:pt-[9svh] rail:will-change-transform"
         >
           {/* INTRODUCTION */}
 
           <div
             style={{ "--w": `${INTRO}vw` } as React.CSSProperties}
-            className="flex flex-col justify-between gap-10 rail:w-(--w)"
+            className="flex flex-col justify-between gap-10 sm:col-span-2 rail:w-(--w)"
           >
             <WordReveal
               as="h2"
@@ -173,7 +173,7 @@ export default function FeaturedProjects() {
                 key={project.slug}
                 data-plate
                 style={{ "--w": `${PLATES[index]}vw` } as React.CSSProperties}
-                className={cn("rail:w-(--w)", index % 2 === 1 && "max-lg:ml-[14vw]")}
+                className={cn("rail:w-(--w)", index % 2 === 1 && "max-sm:ml-[14vw] sm:mt-24 rail:mt-0")}
               >
                 <Link
                   href={projectHref(project)}
@@ -191,7 +191,7 @@ export default function FeaturedProjects() {
                     data-frame
                     className={cn(
                       "relative overflow-hidden bg-line",
-                      large ? "aspect-[4/3]" : "aspect-[4/5]",
+                      large ? "aspect-[4/3] sm:aspect-[4/5]" : "aspect-[4/5]",
                       "rail:aspect-auto",
                       large ? "rail:h-[60svh]" : "rail:h-[54svh]"
                     )}
@@ -199,7 +199,7 @@ export default function FeaturedProjects() {
                     <div className="absolute inset-0">
                       <ProjectImage
                         project={project}
-                        sizes={`(max-width: 1024px) 100vw, ${Math.round(PLATES[index] * 1.15)}vw`}
+                        sizes={`(max-width: 639px) 100vw, (max-width: 1023px) 95vw, ${Math.round(PLATES[index] * 1.15)}vw`}
                       />
                     </div>
                   </div>
@@ -210,7 +210,7 @@ export default function FeaturedProjects() {
                       large && "rail:grid-cols-[auto_1fr]"
                     )}
                   >
-                    <h3 className="display flex items-center gap-4 text-[clamp(1.9rem,2.9vw,3.4rem)]">
+                    <h3 className="display flex items-center gap-4 whitespace-nowrap text-[clamp(1.4rem,7.4vw,1.9rem)] sm:text-[clamp(1.45rem,3.5vw,1.9rem)] lg:text-[clamp(1.9rem,2.9vw,3.4rem)]">
                       {project.title}
                       <ArrowSlide className="size-[0.6em]" />
                     </h3>
@@ -234,7 +234,7 @@ export default function FeaturedProjects() {
           <Link
             href="/projects"
             style={{ "--w": `${OUTRO}vw` } as React.CSSProperties}
-            className="group/button flex flex-col justify-between gap-16 bg-brand p-7 text-white transition-colors duration-500 hover:bg-ink sm:p-10 rail:mb-6 rail:w-(--w)"
+            className="group/button flex flex-col justify-between gap-16 bg-brand p-7 text-white transition-colors duration-500 hover:bg-ink sm:col-span-2 sm:p-10 rail:mb-6 rail:w-(--w)"
           >
             <span className="display text-[clamp(5rem,13vw,15rem)] leading-[0.8]!">
               {projects.length}

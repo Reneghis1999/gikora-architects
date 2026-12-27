@@ -22,7 +22,7 @@ const contacts = [
 ];
 
 const linkClass =
-  "flex min-h-11 items-center text-white/70 transition-colors duration-300 hover:text-white";
+  "flex min-h-11 items-center whitespace-nowrap text-white/70 transition-colors duration-300 hover:text-white";
 
 export default function Footer() {
   return (
@@ -40,7 +40,7 @@ export default function Footer() {
             </p>
           </div>
 
-          <ul className="grid grid-flow-col grid-cols-2 grid-rows-6 gap-x-14 text-base">
+          <ul className="grid shrink-0 grid-flow-col grid-cols-2 grid-rows-6 gap-x-8 text-base sm:gap-x-14">
             {pages.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={linkClass}>
@@ -72,7 +72,7 @@ export default function Footer() {
           />
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-x-10 gap-y-4 border-t border-white/15 pt-7 text-sm text-white/65 md:flex-row md:items-center">
+        <div className="mt-10 grid justify-between gap-x-10 gap-y-5 border-t border-white/15 pt-7 text-sm text-white/65 sm:grid-cols-2 lg:flex lg:items-center">
           <p>
             © {new Date().getFullYear()} {siteConfig.legalName}
           </p>
@@ -88,7 +88,7 @@ export default function Footer() {
               href="https://asap-digital-eta.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-white transition-colors duration-300 hover:text-white/60"
+              className="tap font-medium text-white transition-colors duration-300 hover:text-white/60"
               aria-label="Découvrir ASAP DIGITAL"
             >
               ASAP DIGITAL
@@ -96,7 +96,7 @@ export default function Footer() {
           </p>
 
           {/* pr : reste à l'écart du bouton WhatsApp */}
-          <a href="#" className="w-fit text-white transition-colors hover:text-white/60 md:mr-16">
+          <a href="#" className="tap w-fit text-white transition-colors hover:text-white/60 lg:mr-16">
             Haut de page ↑
           </a>
         </div>

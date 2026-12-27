@@ -4,23 +4,23 @@ import { Container, TextLink } from "@/components/site/ui";
 
 export const faqs = [
   {
-    q: "Quels types de projets réalisez-vous ?",
+    q: "Quels types de projets réalisez-vous\u00a0?",
     a: "Nous réalisons des projets résidentiels, commerciaux, intérieurs et urbains, de la conception à la supervision.",
   },
   {
-    q: "Comment démarre une collaboration avec votre équipe ?",
+    q: "Comment démarre une collaboration avec votre équipe\u00a0?",
     a: "Un premier échange permet de comprendre vos besoins, suivi d’une proposition de conception adaptée.",
   },
   {
-    q: "Proposez-vous des visualisations 3D réalistes ?",
+    q: "Proposez-vous des visualisations 3D réalistes\u00a0?",
     a: "Oui, nous réalisons des rendus 3D photoréalistes pour valider chaque projet avant construction.",
   },
   {
-    q: "Quels sont vos délais moyens ?",
+    q: "Quels sont vos délais moyens\u00a0?",
     a: "Les délais varient selon la complexité du projet, généralement entre quelques semaines et plusieurs mois.",
   },
   {
-    q: "Travaillez-vous à distance avec des clients étrangers ?",
+    q: "Travaillez-vous à distance avec des clients étrangers\u00a0?",
     a: "Oui, nous collaborons avec des clients internationaux grâce aux outils digitaux et aux échanges à distance.",
   },
 ];
@@ -63,7 +63,7 @@ export default function FAQ() {
             />
             <Reveal delay={0.1} className="mt-7">
               <p className="lede max-w-sm text-taupe">
-                Vous ne trouvez pas votre réponse ? Écrivez-nous, nous revenons
+                Vous ne trouvez pas votre réponse&nbsp;? Écrivez-nous, nous revenons
                 vers vous rapidement.
               </p>
               <TextLink href="/contact" className="mt-7">

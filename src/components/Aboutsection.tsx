@@ -45,8 +45,8 @@ export default function Aboutsection() {
         {/* Composition décalée : le bâtiment et les chiffres, puis la personne
             qui le dessine */}
 
-        <div className="mt-14 grid gap-x-10 gap-y-12 lg:mt-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-0">
-          <RevealImage className="aspect-[4/3] bg-plaster max-lg:-mx-[clamp(1.25rem,5vw,6rem)] lg:col-span-8 lg:-ml-[max(clamp(1.25rem,5vw,6rem),calc((100vw-1760px)/2+6rem))] lg:aspect-[16/10]">
+        <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-y-0">
+          <RevealImage className="aspect-[4/3] bg-plaster max-lg:-mx-[clamp(1.25rem,5vw,6rem)] sm:col-span-2 lg:col-span-8 lg:-ml-[max(clamp(1.25rem,5vw,6rem),calc((100vw-1760px)/2+6rem))] lg:aspect-[16/10]">
             <Photo
               src="/images/projets/projet-fa/i2.webp"
               alt="Projet FA, résidence familiale en triplex — Gikora Architects"
@@ -56,13 +56,13 @@ export default function Aboutsection() {
             />
           </RevealImage>
 
-          <figure className="w-4/5 justify-self-end lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mt-32 lg:w-full">
+          <figure className="w-4/5 justify-self-end max-lg:sm:order-last sm:w-full lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1 lg:mt-32 lg:w-full">
             <RevealImage delay={0.1} className="aspect-[4/5] bg-plaster">
               <Photo
                 src="/team/dg.png"
                 alt="Arthur Kofi Awaga, architecte fondateur de Gikora Architects"
                 fill
-                sizes="(max-width: 1024px) 80vw, 32vw"
+                sizes="(max-width: 639px) 80vw, (max-width: 1023px) 46vw, 32vw"
                 className="object-cover object-[50%_15%]"
               />
             </RevealImage>
@@ -77,7 +77,7 @@ export default function Aboutsection() {
             </Reveal>
           </figure>
 
-          <dl className="grid grid-cols-2 gap-x-10 gap-y-10 lg:col-span-8 lg:row-start-2 lg:grid-cols-4 lg:gap-x-8 lg:self-end lg:pt-14">
+          <dl className="grid grid-cols-2 gap-x-10 gap-y-10 max-lg:sm:self-end lg:col-span-8 lg:col-start-1 lg:row-start-2 lg:grid-cols-4 lg:gap-x-8 lg:self-end lg:pt-14">
             {stats.map((stat, index) => (
               <Reveal
                 key={stat.label}

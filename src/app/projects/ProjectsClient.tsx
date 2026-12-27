@@ -27,7 +27,7 @@ function span(index: number, total: number) {
 const spans: Record<number, string> = {
   5: "lg:col-span-5",
   7: "lg:col-span-7",
-  12: "lg:col-span-12",
+  12: "sm:col-span-2 lg:col-span-12",
 };
 
 export default function ProjectsClient() {
@@ -87,7 +87,7 @@ export default function ProjectsClient() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="grid gap-x-6 gap-y-14 pb-28 pt-10 sm:gap-y-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24 lg:pb-36 lg:pt-14"
+            className="grid gap-x-6 gap-y-14 pb-28 pt-10 sm:grid-cols-2 sm:gap-y-16 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-24 lg:pb-36 lg:pt-14"
           >
             {visible.map((project, index) => {
               const columns = span(index, visible.length);
@@ -106,22 +106,29 @@ export default function ProjectsClient() {
                       className={cn(
                         "relative aspect-[4/3] overflow-hidden bg-plaster",
                         columns === 12
-                          ? "lg:aspect-[21/10]"
+                          ? "sm:aspect-[16/9] lg:aspect-[21/10]"
                           : "lg:aspect-auto lg:h-[min(38vw,41rem)]"
                       )}
                     >
                       <ProjectImage
                         project={project}
-                        sizes={`(max-width: 1024px) 100vw, ${Math.round((columns / 12) * 95)}vw`}
+                        sizes={`(max-width: 639px) 100vw, (max-width: 1023px) ${columns === 12 ? 95 : 60}vw, ${Math.round((columns / 12) * 95)}vw`}
                       />
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-x-6 sm:mt-5 sm:flex-row sm:items-start sm:justify-between">
+                    <div
+                      className={cn(
+                        "mt-4 flex flex-col gap-x-6 sm:mt-5",
+                        columns === 12
+                          ? "sm:flex-row sm:items-start sm:justify-between"
+                          : "xl:flex-row xl:items-start xl:justify-between"
+                      )}
+                    >
                       <h2 className="display flex items-center gap-3 whitespace-nowrap text-[clamp(1.6rem,2.3vw,2.6rem)]">
                         {project.title}
                         <ArrowSlide className="size-[0.62em]" />
                       </h2>
-                      <p className="pt-1.5 text-[15px] leading-6 text-taupe text-balance sm:text-right">
+                      <p className="pt-1.5 text-[15px] leading-6 text-taupe text-balance xl:text-right">
                         {project.category}
                       </p>
                     </div>

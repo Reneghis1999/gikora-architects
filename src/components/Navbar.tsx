@@ -9,8 +9,9 @@ import { ArrowSlide, ButtonLink, LogoLockup } from "@/components/site/ui";
 import { cn } from "@/lib/utils";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 
-// Le logo ramène à l'accueil, le bouton mène au contact
+// Le bouton « Nous contacter » mène au contact
 const navLinks = [
+  { label: "Accueil", href: "/" },
   { label: "Projets", href: "/projects" },
   { label: "Services", href: "/#services" },
   { label: "Équipe", href: "/team" },
@@ -90,7 +91,8 @@ export default function Navbar() {
     };
   }, [open]);
 
-  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href);
 
   return (
     <>
@@ -115,7 +117,7 @@ export default function Navbar() {
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-[clamp(2rem,3.4vw,3.75rem)] text-[15px]">
+            <ul className="flex items-center gap-[clamp(1.5rem,2.7vw,3.25rem)] text-[15px]">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -183,7 +185,7 @@ export default function Navbar() {
         )}
       >
         <nav aria-label="Navigation mobile" className="flex-1">
-          <ul>
+          <ul className="short:grid short:grid-cols-2 short:gap-x-10">
             {mobileLinks.map((link, index) => (
               <li key={link.href} className="border-b border-ink/12">
                 <Link
@@ -210,14 +212,14 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <ul className="mt-8 flex justify-between text-[15px]">
+        <ul className="mt-8 flex justify-between text-[15px] max-[359px]:text-[13.5px] sm:justify-start sm:gap-10">
           {socials.map(({ label, href, icon: Icon }) => (
             <li key={label}>
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-2.5"
+                className="flex min-h-11 items-center gap-2 sm:gap-2.5"
               >
                 <Icon size={18} aria-hidden="true" />
                 {label}

@@ -105,7 +105,7 @@ export default function Hero() {
         onPointerMove={followPointer}
         className={cn(
           styles.stage,
-          "sticky top-0 h-svh min-h-[34rem] overflow-clip bg-plaster story:min-h-0"
+          "sticky top-0 h-svh min-h-[34rem] overflow-clip bg-plaster short:min-h-[22rem] story:min-h-0"
         )}
       >
         {layers.map(({ key, src, alt }) => (
@@ -141,8 +141,8 @@ export default function Hero() {
         {/* TITRES */}
 
         <Container className="relative h-full">
-          <div data-opening className="pt-[calc(68px+3.25rem)] lg:pt-[calc(76px+min(8svh,5rem))]">
-            <h1 className="display display-xl max-[480px]:text-[12.4vw]">
+          <div data-opening className="pt-[calc(68px+3.25rem)] lg:pt-[calc(76px+min(8svh,5rem))] short:pt-[calc(68px+2rem)]">
+            <h1 className="display display-xl max-[480px]:text-[12.4vw] short:text-[clamp(1.9rem,10.5svh,3rem)]">
               <span className={styles.rise} style={{ "--i": 0 } as React.CSSProperties}>
                 <span>
                   Au-delà <br className="sm:hidden" />
@@ -156,7 +156,7 @@ export default function Hero() {
             <p
               className={cn(
                 styles.appear,
-                "mt-5 max-w-[21rem] text-[1.0625rem] leading-[1.5] text-ink/80 sm:max-w-[25em] lg:mt-7 lg:text-[clamp(1.05rem,1.2vw,1.25rem)]"
+                "mt-5 max-w-[21rem] text-pretty text-[1.0625rem] leading-[1.5] text-ink/80 sm:max-w-[25em] lg:mt-7 lg:text-[clamp(1.05rem,1.2vw,1.25rem)] short:mt-3 short:text-base"
               )}
             >
               Cabinet d’architecture et de construction à Lomé. De la première
@@ -170,7 +170,7 @@ export default function Hero() {
             className="display pointer-events-none invisible absolute left-[clamp(1.25rem,5vw,6rem)] top-[calc(68px+3.25rem)] text-[clamp(2.7rem,12.4vw,5rem)] opacity-0 lg:top-[max(1.75rem,7svh)] lg:whitespace-nowrap lg:text-[min(5.9vw,13svh,7rem)]"
           >
             Vos projets, <br className="lg:hidden" />
-            conçus <br className="sm:hidden" />
+            conçus <br className="md:hidden" />
             pour durer.
           </p>
 

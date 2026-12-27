@@ -48,15 +48,15 @@ const steps = [
 
 const faqs = [
   {
-    q: "Dois-je venir au Togo pour lancer mon projet ?",
+    q: "Dois-je venir au Togo pour lancer mon projet\u00a0?",
     a: "Non. Nous pouvons organiser les échanges à distance, notamment en visioconférence et par WhatsApp. Les modalités de validation des documents et les éventuelles procurations sont définies selon les démarches nécessaires.",
   },
   {
-    q: "Comment suis-je informé de l'avancement ?",
+    q: "Comment suis-je informé de l'avancement\u00a0?",
     a: "Vous bénéficiez d'un suivi régulier avec des rapports sur l'état d'avancement de votre projet, accompagnés de photos et de vidéos selon les étapes.",
   },
   {
-    q: "Comment se passent les paiements ?",
+    q: "Comment se passent les paiements\u00a0?",
     a: "Les modalités de paiement sont définies en fonction de la nature de votre projet et des différentes étapes de la prestation. Les dépenses et les justificatifs vous sont communiqués pour assurer un suivi transparent.",
   },
 ];
@@ -241,7 +241,7 @@ export default function DiasporaPage() {
                   href={whatsappUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="trace display display-md mt-2 block w-fit text-white"
+                  className="tap trace display display-md mt-2 block w-fit text-white"
                 >
                   {siteConfig.phoneDisplay}
                 </a>

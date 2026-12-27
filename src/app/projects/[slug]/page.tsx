@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
 
       <section className="pt-32 sm:pt-36 lg:pt-44">
         <Container>
-          <Link href="/projects" className="trace text-[15px] text-taupe hover:text-ink">
+          <Link href="/projects" className="tap trace text-[15px] text-taupe hover:text-ink">
             ← Tous les projets
           </Link>
 

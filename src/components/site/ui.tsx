@@ -45,7 +45,7 @@ const buttonVariants: Record<ButtonVariant, string> = {
 
 export const buttonClass = (variant: ButtonVariant = "primary", className?: string) =>
   cn(
-    "group/button relative isolate inline-flex h-14 cursor-pointer items-center justify-between gap-6 overflow-hidden px-6 text-[15px] font-medium transition-colors duration-500 ease-line",
+    "group/button relative isolate inline-flex h-14 shrink-0 cursor-pointer items-center justify-between gap-6 overflow-hidden px-6 text-[15px] font-medium transition-colors duration-500 ease-line",
     "before:absolute before:inset-0 before:-z-10 before:origin-right before:scale-x-0 before:transition-transform before:duration-500 before:ease-line",
     "hover:before:origin-left hover:before:scale-x-100 focus-visible:before:origin-left focus-visible:before:scale-x-100",
     buttonVariants[variant],
@@ -94,7 +94,7 @@ export function ButtonLink({
   const classes = buttonClass(variant, className);
   const content = (
     <>
-      <span>{children}</span>
+      <span className="whitespace-nowrap">{children}</span>
       {arrow && <ArrowSlide />}
     </>
   );
@@ -127,7 +127,7 @@ export function TextLink({
   return (
     <Link
       href={href}
-      className={cn("group/button inline-flex items-center gap-3 text-[15px] font-medium", className)}
+      className={cn("tap group/button inline-flex items-center gap-3 text-[15px] font-medium", className)}
     >
       <span className="border-b border-current/30 pb-1 transition-colors duration-300 group-hover/button:border-current">
         {children}

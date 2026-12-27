@@ -18,15 +18,15 @@ export function ContactDetails() {
       {rows.map(({ label, value, href, external }) => (
         <div
           key={label}
-          className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 border-b border-current/25 py-4 sm:grid-cols-[8rem_1fr] sm:py-5"
+          className="grid grid-cols-[5.25rem_1fr] items-baseline gap-3 sm:gap-4 border-b border-current/25 py-4 sm:grid-cols-[8rem_1fr] sm:py-5"
         >
           <dt className="text-[14px] opacity-85">{label}</dt>
-          <dd className="min-w-0 text-[clamp(1.05rem,1.35vw,1.35rem)] tracking-[-0.01em] [overflow-wrap:anywhere]">
+          <dd className="min-w-0 text-[clamp(1rem,1.35vw,1.35rem)] min-[360px]:text-[clamp(1.05rem,1.35vw,1.35rem)] tracking-[-0.01em] [overflow-wrap:anywhere]">
             {href ? (
               <a
                 href={href}
                 {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="trace pb-0.5"
+                className="tap trace pb-0.5"
               >
                 {value}
               </a>

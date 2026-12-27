@@ -122,8 +122,8 @@ export default function Philosophy() {
       <Container>
         <Reveal className="grid gap-x-10 gap-y-3 py-8 sm:py-10 lg:grid-cols-12">
           <blockquote className="lede max-w-2xl text-taupe lg:col-span-6">
-            « Chaque ligne tracée doit avoir un sens. Chaque lumière doit
-            raconter quelque chose. Chaque espace doit respirer. »
+            «&nbsp;Chaque ligne tracée doit avoir un sens. Chaque lumière doit
+            raconter quelque chose. Chaque espace doit respirer.&nbsp;»
           </blockquote>
           <p className="text-[15px] lg:col-span-4 lg:col-start-9">
             F-E Appartement, le séjour

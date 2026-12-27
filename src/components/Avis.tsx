@@ -26,7 +26,7 @@ export default function Testimonials() {
     <section className="py-24 sm:py-32 lg:py-36">
       <Container>
         <div className="grid gap-x-10 gap-y-14 lg:grid-cols-12">
-          <RevealImage className="aspect-[4/5] bg-plaster max-lg:order-last lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[36rem]">
+          <RevealImage className="aspect-[4/5] bg-plaster max-lg:order-last sm:aspect-[16/10] lg:col-span-5 lg:aspect-auto lg:h-full lg:min-h-[36rem]">
             <Photo
               src="/images/projets/villa-oasis-a-i/bureau.webp"
               alt="Bureau en bois sombre de la Villa Oasis — Gikora Architects"
@@ -49,7 +49,7 @@ export default function Testimonials() {
                   <Reveal>
                     <figure>
                       <blockquote className="text-[clamp(1.2rem,1.5vw,1.6rem)] leading-[1.42] tracking-[-0.015em]">
-                        « {item.text} »
+                        «&nbsp;{item.text}&nbsp;»
                       </blockquote>
                       <figcaption className="mt-5 flex flex-wrap gap-x-3 text-[15px] leading-6">
                         <span className="font-medium">{item.name}</span>
