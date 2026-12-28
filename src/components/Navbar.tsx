@@ -34,14 +34,15 @@ export default function Navbar() {
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  /* Transparent en haut de page, blanc ensuite ; s'efface quand on
-     descend et revient dès que l'on remonte. */
+  /* Transparent en haut de page (et sur tout le hero de l'accueil), blanc
+     ensuite ; s'efface quand on descend et revient dès que l'on remonte. */
   useEffect(() => {
     let last = window.scrollY;
 
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 24);
+      const hero = document.querySelector("[data-hero]");
+      setScrolled(hero ? hero.getBoundingClientRect().bottom < 76 : y > 24);
       if (Math.abs(y - last) < 6) return;
       setHidden(y > last && y > 320);
       last = y;
@@ -50,7 +51,7 @@ export default function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   /* Menu mobile : défilement bloqué, Échap pour fermer, focus conservé */
   useEffect(() => {
@@ -97,12 +98,13 @@ export default function Navbar() {
   return (
     <>
       <header
+        data-top={(!scrolled && !open) || undefined}
         style={{ viewTransitionName: "site-header" }}
         className={cn(
-          "fixed inset-x-0 top-0 z-[9999] border-b transition-[translate,background-color,border-color] duration-500 ease-settle focus-within:translate-y-0",
+          "fixed inset-x-0 top-0 z-[9999] border-b text-ink transition-[translate,color,background-color,border-color] duration-500 ease-settle focus-within:translate-y-0 nuit:text-white",
           scrolled && !open
             ? "border-line bg-paper"
-            : "border-ink/12 bg-transparent",
+            : "border-ink/12 bg-transparent nuit:border-white/20",
           hidden && !open && "-translate-y-full"
         )}
       >
@@ -113,7 +115,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
             className="w-fit"
           >
-            <LogoLockup />
+            <LogoLockup tone="auto" />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
@@ -155,7 +157,7 @@ export default function Navbar() {
               <span
                 key={bar}
                 className={cn(
-                  "absolute h-[1.5px] w-7 bg-ink transition-transform duration-500 ease-line",
+                  "absolute h-[1.5px] w-7 bg-current transition-transform duration-500 ease-line",
                   bar === 0
                     ? open
                       ? "rotate-45"

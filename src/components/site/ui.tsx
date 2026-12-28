@@ -213,21 +213,34 @@ export function LogoLockup({
   tone = "dark",
   className,
 }: {
-  tone?: "dark" | "light";
+  /** auto : suit la navbar, blanche sur le hero de l'accueil */
+  tone?: "dark" | "light" | "auto";
   className?: string;
 }) {
   const light = tone === "light";
 
   return (
     <span className={cn("flex items-center gap-3", className)}>
-      <Image
-        src={light ? "/images/logo/gikora-mark-blanc.png" : "/images/logo/gikora-mark.png"}
-        alt=""
-        width={64}
-        height={63}
-        className="size-9"
-      />
-      <span className={cn("leading-none", light ? "text-white" : "text-ink")}>
+      <span className="relative size-9 shrink-0">
+        <Image
+          src={light ? "/images/logo/gikora-mark-blanc.png" : "/images/logo/gikora-mark.png"}
+          alt=""
+          width={64}
+          height={63}
+          className={cn("size-9", tone === "auto" && "transition-opacity duration-500 nuit:opacity-0")}
+        />
+        {tone === "auto" && (
+          <Image
+            src="/images/logo/gikora-mark-blanc.png"
+            alt=""
+            width={64}
+            height={63}
+            loading="eager"
+            className="absolute inset-0 size-9 opacity-0 transition-opacity duration-500 nuit:opacity-100"
+          />
+        )}
+      </span>
+      <span className={cn("leading-none", light && "text-white", tone === "dark" && "text-ink")}>
         <span className="block text-[17px] font-medium tracking-[-0.01em] [font-stretch:125%]">
           Gikora
         </span>
