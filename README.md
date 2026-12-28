@@ -89,6 +89,7 @@ En cas d’échec d’envoi, le visiteur voit un message l’invitant à écrire
 
 ### Animations
 
+- Le loader (`src/components/Loader.tsx`) s’affiche à chaque chargement complet : un passage du trait (1,1 s) au moins, puis jusqu’à ce que les images du haut de page soient prêtes, 4 s au plus. Entre deux pages du site, il n’apparaît pas.
 - Les sections épinglées (hero, réalisations, méthode) suivent le défilement via `useScrub`, sans re-rendu React.
 - Elles ne s’activent que si l’écran est assez grand (variantes Tailwind `story:` et `rail:`) ; sinon la section défile normalement.
 - `prefers-reduced-motion` est respecté : le contenu complet s’affiche sans animation.

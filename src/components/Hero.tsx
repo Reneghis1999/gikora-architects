@@ -100,17 +100,27 @@ export default function Hero() {
   /* La navbar passe en blanc quand le soir atteint le haut de l'écran */
   useEffect(() => {
     const root = document.documentElement;
-    const animation = lightsRef.current?.getAnimations()[0];
-    const wait = animation
-      ? Number(animation.effect?.getTiming().delay) - Number(animation.currentTime)
-      : 0;
-    const timer = setTimeout(() => (root.dataset.nav = "light"), Math.max(0, wait - 150));
+    let timer: ReturnType<typeof setTimeout>;
+
+    const schedule = () => {
+      const animation = lightsRef.current?.getAnimations()[0];
+      const wait = animation
+        ? Number(animation.effect?.getTiming().delay) - Number(animation.currentTime)
+        : 0;
+      timer = setTimeout(() => (root.dataset.nav = "light"), Math.max(0, wait - 150));
+    };
+
+    // L'ouverture est en pause tant que le loader est là
+    if (root.classList.contains("loader-on")) {
+      document.addEventListener("loader-out", schedule, { once: true });
+    } else {
+      schedule();
+    }
 
     return () => {
+      document.removeEventListener("loader-out", schedule);
       clearTimeout(timer);
       delete root.dataset.nav;
-      // Retour sur l'accueil sans rechargement : l'ouverture n'attend plus le loader
-      root.classList.add("loader-seen");
     };
   }, []);
 

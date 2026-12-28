@@ -3,7 +3,7 @@ import "./globals.css";
 
 import { Mona_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
-import Loader from "@/components/Loader";
+import Loader, { loaderScript } from "@/components/Loader";
 import Navbar from "@/components/Navbar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ImagePreloader from "@/components/site/ImagePreloader";
@@ -121,13 +121,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Une seule ouverture par session : décidé avant le premier affichage */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var s=sessionStorage;if(s.getItem('gikora-loader-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('loader-seen');s.setItem('gikora-loader-seen','1')}catch(e){}",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: loaderScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }}

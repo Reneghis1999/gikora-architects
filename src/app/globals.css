@@ -310,38 +310,42 @@ html {
 }
 
 /* =========================================================
-   LOADER — une feuille, un trait, puis la page.
-   Entièrement en CSS : il ne dépend pas du JavaScript.
+   LOADER — le logo, un trait qui défile, puis la page.
+   Les classes sont posées sur <html> par src/components/Loader.tsx :
+   .loader-on pendant le chargement, .loader-out pendant la sortie.
 ========================================================== */
 
-@keyframes loader-line {
+[data-loader] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.loader-on [data-loader] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.loader-out [data-loader] {
+  visibility: visible;
+  transition: opacity 0.4s ease-out;
+}
+
+:is(.loader-on, .loader-out) [data-loader-run] {
+  animation: loader-run 1.1s ease-in-out infinite;
+}
+
+/* L'ouverture du hero attend que le loader s'efface */
+.loader-on [data-stage] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes loader-run {
   from {
-    transform: scaleY(0);
+    transform: translateX(-100%);
   }
   to {
-    transform: scaleY(1);
+    transform: translateX(250%);
   }
-}
-
-@keyframes loader-mark {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes loader-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-/* Déjà vu pendant la session (ou mouvements réduits) : pas de loader */
-.loader-seen [data-loader] {
-  display: none !important;
 }
 
 /* =========================================================

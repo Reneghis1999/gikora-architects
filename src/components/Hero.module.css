@@ -11,11 +11,11 @@
    --night   tombée de la nuit (0 → 1, au défilement)
    --closer  rapprochement de la villa (0 → 1, au défilement)
    --mx/--my position du pointeur (-0.5 → 0.5)
-   --start   début de l'ouverture (après le loader)
+   --start   début de l'ouverture, une fois le loader parti
 ========================================================== */
 
 .stage {
-  --start: 1s;
+  --start: 0.35s;
   --header: 68px;
   --night: 0;
   --closer: 0;
@@ -39,10 +39,6 @@
   );
 
   background: var(--color-plaster);
-}
-
-:global(.loader-seen) .stage {
-  --start: 0.15s;
 }
 
 @media (min-width: 1024px) {
