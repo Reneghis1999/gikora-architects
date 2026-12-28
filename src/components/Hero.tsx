@@ -20,7 +20,7 @@ const SMOOTHING = 0.12; // retard (s) de l'animation sur le défilement
 
 // Portrait : l'image est plus large (205vw), mais 1920 px suffisent sur un
 // écran de téléphone, très dense. Au-delà, le poids double sans gain visible.
-const SIZES = "(max-aspect-ratio: 4/5) 120vw, 100vw";
+const SIZES = "(max-aspect-ratio: 4/5) 130vw, 100vw";
 
 /* =========================================================
    LA NUIT TOMBE, AU DÉFILEMENT

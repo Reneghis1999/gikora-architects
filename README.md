@@ -103,7 +103,8 @@ Tout se passe dans `src/lib/projects.ts` : ajouter une entrée (textes, images e
 - Toutes passent par `src/components/site/Photo.tsx` : un aperçu flou occupe le cadre pendant le chargement. Après avoir ajouté des images, lancer `npm run apercus`.
 - `ImagePreloader` les charge deux écrans à l’avance ; `data-gallery` regroupe celles qui doivent être prêtes ensemble.
 - `RevealImage` ne masque jamais une photo : elle est visible en gris clair, puis le trait lui rend ses couleurs.
-- Pour remplacer une photo, lui donner un **nouveau nom de fichier** : les versions optimisées restent en cache 7 jours.
+- `scripts/photos.mjs` prépare toutes les tailles (AVIF et WebP) dans `public/photos` à chaque `npm run build` ou `npm run dev` : le site n’utilise pas le service d’optimisation d’images de Vercel, soumis à un quota. Largeurs : `src/lib/photos.json`.
+- Pour remplacer une photo, lui donner un **nouveau nom de fichier** : les navigateurs gardent l’ancienne 7 jours.
 
 Version précédente du design conservée sur la branche `sauvegarde/avant-refonte-design`.
 

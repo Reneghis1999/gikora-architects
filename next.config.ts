@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+import photoSizes from "./src/lib/photos.json";
+
 const isDev = process.env.NODE_ENV === "development";
 
 /* =========================================================
@@ -49,10 +51,26 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   images: {
-    formats: ["image/avif", "image/webp"],
-    // 7 jours : les visiteurs reçoivent une version déjà prête.
-    // Pour remplacer une photo, lui donner un nouveau nom de fichier.
-    minimumCacheTTL: 604800,
+    // Photos préparées à la construction (scripts/photos.mjs), sans le service
+    // d'optimisation de Vercel et son quota
+    loader: "custom",
+    loaderFile: "./src/lib/photos.ts",
+    ...photoSizes,
+  },
+
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          // AVIF, deux fois plus léger, pour les navigateurs qui le lisent
+          source: "/photos/:path*.webp",
+          has: [{ type: "header", key: "accept", value: ".*image/avif.*" }],
+          destination: "/photos/:path*.avif",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
 
   async headers() {
@@ -69,6 +87,17 @@ const nextConfig: NextConfig = {
             key: "Cache-Control",
             value: "public, max-age=86400, stale-while-revalidate=604800",
           },
+        ],
+      },
+      {
+        // Pour remplacer une photo, lui donner un nouveau nom de fichier
+        source: "/photos/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+          { key: "Vary", value: "Accept" },
         ],
       },
       {
